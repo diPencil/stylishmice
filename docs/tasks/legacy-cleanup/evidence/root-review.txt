@@ -1,0 +1,17 @@
+Root review and cleanup
+Project root: D:/Development/Events/EventSystem/stylishmice
+Legacy backend present: True
+Local design reference present: True
+Static export present after recycling: False
+Old Hostinger output present after recycling: False
+Required Hostinger launcher present: True
+Local editor settings present: True
+Legacy Node startup helper present: False
+Legacy export server present: False
+Command: git check-ignore -v -- old-backend/ design-system/ out/ hostinger-dist/ .env.local node_modules/
+.gitignore:43:/old-backend/	old-backend/
+.gitignore:44:/design-system/	design-system/
+.gitignore:10:/out/	out/
+.gitignore:13:/hostinger-dist/	hostinger-dist/
+.gitignore:24:.env*	.env.local
+.gitignore:4:node_modules/	node_modules/

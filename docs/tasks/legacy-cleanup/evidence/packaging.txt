@@ -1,0 +1,3 @@
+Hostinger packaging and launcher test with a minimal synthetic fixture
+PASS supported Hostinger packager recreates the bundle; launcher loads server.js and preserves hostname behavior.
+Exit code: 0

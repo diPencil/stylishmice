@@ -2,7 +2,7 @@
 
 ## Brownfield baseline
 
-The current system is a Next.js App Router frontend with React, strict TypeScript, Tailwind, Radix-based controls, and some Pages Router entries. Source lives at the workspace root. The application serves a bilingual public event website, a customer dashboard, and an admin dashboard. It currently uses a configured Laravel-compatible API. The local reference backend provides migration evidence once its revision and behavior are verified. Existing generated `out/` and `hostinger-dist/` artifacts do not establish source or deployment status.
+The current system is a Next.js App Router frontend with React, strict TypeScript, Tailwind, Radix-based controls, and three compatibility routes in the Pages Router. Source lives at the workspace root. The application serves a bilingual public event website, a customer dashboard, and an admin dashboard. It currently uses a configured Laravel-compatible API. The local reference backend provides migration evidence once its revision and behavior are verified.
 
 | Location | Purpose |
 | --- | --- |
@@ -10,7 +10,7 @@ The current system is a Next.js App Router frontend with React, strict TypeScrip
 | [components](../components) | Shared controls and UI hooks, cross-application providers, and feature UI including onboarding state. |
 | [lib](../lib) and [contracts](../contracts) | API transport, client session and permissions, defaults, and shared settings and reporting types. |
 | [public](../public), [app styling](../app/globals.css), and [design contract](DESIGN_SYSTEM.md) | Static media, runtime tokens, and Brownfield UI governance. |
-| [Operational scripts](../scripts) and [governance scripts](scripts) | Local startup, static export serving, and Hostinger packaging. Governance checks and smoke assertions live under `docs/scripts`. |
+| [Operational scripts](../scripts) and [governance scripts](scripts) | Operational scripts own Hostinger packaging. Governance checks and smoke assertions live under `docs/scripts`. Use the package commands for frontend startup and build. |
 
 ## Local verification and runtime
 
@@ -25,7 +25,9 @@ The [manifest](../package.json) and [lockfile](../package-lock.json) define depe
 | `npm run build:next` | Build Next.js in standalone mode. Use this to check compilation without replacing an existing deployment bundle. |
 | `npm run build` | Run smoke assertions and the Next.js build, then regenerate the Hostinger bundle. |
 
-Set `NEXT_PUBLIC_API_BASE_URL` to an authorized non-production endpoint in the root local environment or shell before starting or rendering the app. The [API origin helper](../lib/asset-url.js), root metadata, and sitemap have a production fallback. The [Next config](../next.config.mjs) rewrites `/api/*` and `/uploads/*` when the API origin is configured. The historical [startup helper](../scripts/start-local.ps1) targets the old Node backend layout. Use the package commands for the active frontend.
+Set `NEXT_PUBLIC_API_BASE_URL` to an authorized non-production endpoint in the root local environment or shell before starting or rendering the app. The [API origin helper](../lib/asset-url.js), root metadata, and sitemap have a production fallback. The [Next config](../next.config.mjs) rewrites `/api/*` and `/uploads/*` when the API origin is configured.
+
+The [Hostinger packager](../scripts/prepare-hostinger-standalone.mjs) generates an ignored `hostinger-dist/` bundle. It copies [hostinger.cjs](../hostinger.cjs) as the server launcher. Build the bundle for the intended environment when required. Historical `out/` exports belong to the retired static preview workflow. See the [legacy cleanup review](tasks/legacy-cleanup/report.md) for the Pages Router compatibility contract and pending migration decision.
 
 ## Deployment and migration readiness
 

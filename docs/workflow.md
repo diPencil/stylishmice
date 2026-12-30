@@ -57,3 +57,7 @@ Placed shared and feature code with its owners and moved smoke verification unde
 ### Frontend domain refactor
 
 Separated API domains from transport and separated the larger admin and customer screens by responsibility. Verified the compatibility facade, permissions, and route parity using the [frontend refactoring delivery](tasks/frontend-refactor/report.md).
+
+### Legacy artifact cleanup
+
+Retired the stale local export, deployment artifact, and two obsolete launchers. Kept the supported Hostinger packaging inputs and recorded the existing compatibility route behavior in the [root and routing review](tasks/legacy-cleanup/report.md).

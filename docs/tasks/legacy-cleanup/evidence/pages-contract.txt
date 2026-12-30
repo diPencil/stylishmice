@@ -1,0 +1,21 @@
+Pages Router runtime contract with a loopback-only backend fixture
+{"method":"GET","path":"/privacy-policy","status":308,"location":"/privacy/?ref=a+b&ref=c%2Bd&x=a%3Fb","cache":"private, no-cache, no-store, max-age=0, must-revalidate"}
+{"method":"HEAD","path":"/privacy-policy","status":308,"location":"/privacy/?ref=a+b&ref=c%2Bd&x=a%3Fb","cache":"private, no-cache, no-store, max-age=0, must-revalidate"}
+{"method":"OPTIONS","path":"/privacy-policy","status":400,"location":null,"cache":null}
+{"method":"POST","path":"/privacy-policy","status":308,"location":"/privacy/?ref=a+b&ref=c%2Bd&x=a%3Fb","cache":"private, no-cache, no-store, max-age=0, must-revalidate"}
+{"method":"GET","path":"/privacy-policy","status":308,"location":"/privacy/"}
+{"route":"/privacy-policy","nextDataStatus":200,"nextDataType":"application/json; charset=utf-8"}
+{"method":"GET","path":"/terms-and-conditions","status":308,"location":"/terms/?ref=a+b&ref=c%2Bd&x=a%3Fb","cache":"private, no-cache, no-store, max-age=0, must-revalidate"}
+{"method":"HEAD","path":"/terms-and-conditions","status":308,"location":"/terms/?ref=a+b&ref=c%2Bd&x=a%3Fb","cache":"private, no-cache, no-store, max-age=0, must-revalidate"}
+{"method":"OPTIONS","path":"/terms-and-conditions","status":400,"location":null,"cache":null}
+{"method":"POST","path":"/terms-and-conditions","status":308,"location":"/terms/?ref=a+b&ref=c%2Bd&x=a%3Fb","cache":"private, no-cache, no-store, max-age=0, must-revalidate"}
+{"method":"GET","path":"/terms-and-conditions","status":308,"location":"/terms/"}
+{"route":"/terms-and-conditions","nextDataStatus":200,"nextDataType":"application/json; charset=utf-8"}
+{"mode":"visible","path":"/sitemap.xml","status":200,"cache":"no-store, max-age=0","type":"application/xml; charset=utf-8","terms":true,"privacy":true}
+{"mode":"hidden","path":"/sitemap.xml","status":200,"cache":"no-store, max-age=0","type":"application/xml; charset=utf-8","terms":true,"privacy":false}
+{"mode":"unavailable","path":"/sitemap.xml","status":200,"cache":"no-store, max-age=0","type":"application/xml; charset=utf-8","terms":true,"privacy":true}
+{"method":"HEAD","path":"/sitemap.xml","status":200,"cache":"no-store, max-age=0","type":"application/xml; charset=utf-8","bodyBytes":0}
+{"method":"OPTIONS","path":"/sitemap.xml","status":400,"cache":null,"type":null,"bodyBytes":0}
+{"method":"POST","path":"/sitemap.xml","status":200,"cache":"no-store, max-age=0","type":"application/xml; charset=utf-8","bodyBytes":1582}
+PASS legacy route contract observed using a loopback fixture.
+Exit code: 0

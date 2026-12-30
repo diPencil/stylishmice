@@ -1,0 +1,3 @@
+Route manifests match the prior verified frontend baseline.
+App entries: 90 | Pages manifest entries: 6 | Redirects: 0
+Rewrites match the baseline.
