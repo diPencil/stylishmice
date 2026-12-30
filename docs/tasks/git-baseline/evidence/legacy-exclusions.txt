@@ -1,0 +1,9 @@
+Dependency search: no active application imports or public asset references to the local legacy design directory. The official design document previously linked to it, and the governance verifier scanned its Markdown. Both tooling references were removed.
+Git index check: no staged tracked entries under either legacy root. Both local directories remain present.
+PASS clean fixture packages successfully
+PASS .next/standalone rejects old-backend before changing the existing artifact
+PASS .next/standalone rejects design-system before changing the existing artifact
+PASS .next/static rejects old-backend before changing the existing artifact
+PASS .next/static rejects design-system before changing the existing artifact
+PASS public rejects old-backend before changing the existing artifact
+PASS public rejects design-system before changing the existing artifact

@@ -1,0 +1,6 @@
+Command: node --input-type=module on a temporary fixture outside the workspace
+PASS healthy isolated repository fixture (exit 0)
+PASS unchanged Brownfield UI fixture (exit 0)
+PASS broken link, non-English script, and vendor drift rejected (exit 1)
+PASS new raw input rejected (exit 1)
+Harness exit code: 0

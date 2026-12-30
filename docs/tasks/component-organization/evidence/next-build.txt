@@ -1,0 +1,189 @@
+Isolated organized source; API override http://127.0.0.1:65535; Next telemetry disabled
+Command: node node_modules/next/dist/bin/next build
+   ▲ Next.js 15.5.22
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 77s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/79) ...
+   Generating static pages (19/79) 
+   Generating static pages (39/79) 
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+   Generating static pages (59/79) 
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+ ✓ Generating static pages (79/79)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                    Size  First Load JS
+┌ ƒ /                                        188 kB         382 kB
+├ ƒ /_not-found                             1.01 kB         104 kB
+├ ƒ /about                                     3 kB         197 kB
+├ ƒ /account                                  177 B         103 kB
+├ ƒ /admin                                  15.1 kB         195 kB
+├ ƒ /admin/attendees                        9.38 kB         191 kB
+├ ƒ /admin/attendees/[id]                     219 B         229 kB
+├ ƒ /admin/certificates                       217 B         227 kB
+├ ƒ /admin/certificates/[id]                  221 B         229 kB
+├ ƒ /admin/certificates/builder               218 B         227 kB
+├ ƒ /admin/certificates/cards/[id]            221 B         229 kB
+├ ƒ /admin/certificates/templates           10.1 kB         208 kB
+├ ƒ /admin/checkin                          57.1 kB         229 kB
+├ ƒ /admin/contact-inquiries                9.53 kB         170 kB
+├ ƒ /admin/event-cards/templates              177 B         103 kB
+├ ƒ /admin/events                           15.3 kB         200 kB
+├ ƒ /admin/events/[id]                        220 B         229 kB
+├ ƒ /admin/events/[id]/edit                   220 B         229 kB
+├ ƒ /admin/events/create                    12.2 kB         198 kB
+├ ƒ /admin/orders                           5.85 kB         201 kB
+├ ƒ /admin/orders/[id]                        221 B         229 kB
+├ ƒ /admin/profile                            152 B         173 kB
+├ ƒ /admin/profile/avatar                     152 B         173 kB
+├ ƒ /admin/profile/security                   152 B         173 kB
+├ ƒ /admin/registrations                    10.6 kB         183 kB
+├ ƒ /admin/registrations/create               11 kB         200 kB
+├ ƒ /admin/reports                          9.47 kB         181 kB
+├ ƒ /admin/reviews                          6.92 kB         202 kB
+├ ƒ /admin/reviews/[id]                       218 B         229 kB
+├ ƒ /admin/settings                         47.8 kB         247 kB
+├ ƒ /admin/tickets                          7.79 kB         190 kB
+├ ƒ /admin/tickets/[id]                       221 B         229 kB
+├ ƒ /admin/users                            12.9 kB         215 kB
+├ ƒ /analytics                              7.15 kB         276 kB
+├ ƒ /analytics/cameras                      5.47 kB         340 kB
+├ ƒ /analytics/queue-length                 9.44 kB         358 kB
+├ ƒ /analytics/service-time                 23.7 kB         298 kB
+├ ƒ /analytics/wait-time                    9.51 kB         358 kB
+├ ƒ /booking-details                        2.37 kB         105 kB
+├ ƒ /certificates                             177 B         103 kB
+├ ƒ /contact                                10.2 kB         204 kB
+├ ƒ /customer                                 177 B         103 kB
+├ ƒ /dashboard                                149 B         181 kB
+├ ƒ /dashboard/certificates                   149 B         181 kB
+├ ƒ /dashboard/certificates/[id]            3.74 kB         305 kB
+├ ƒ /dashboard/event-cards                    149 B         181 kB
+├ ƒ /dashboard/event-cards/[id]             3.58 kB         311 kB
+├ ƒ /dashboard/notifications                  149 B         181 kB
+├ ƒ /dashboard/profile                        149 B         181 kB
+├ ƒ /dashboard/registrations                  149 B         181 kB
+├ ƒ /dashboard/registrations/[id]             150 B         181 kB
+├ ƒ /dashboard/reviews                        149 B         181 kB
+├ ƒ /dashboard/security                       149 B         181 kB
+├ ƒ /dashboard/support                        150 B         181 kB
+├ ƒ /dashboard/tickets                        150 B         181 kB
+├ ƒ /dashboard/tickets/[id]                   149 B         181 kB
+├ ƒ /docs                                   4.96 kB         196 kB
+├ ƒ /employee                                 137 B         130 kB
+├ ƒ /events/[slug]                          7.13 kB         201 kB
+├ ƒ /events/[slug]/register                 6.01 kB         200 kB
+├ ƒ /faq                                      192 B         202 kB
+├ ƒ /features                               5.57 kB         197 kB
+├ ƒ /forgot-password                         2.6 kB         125 kB
+├ ƒ /how-it-works                           11.1 kB         207 kB
+├ ƒ /how-to-create-account                    192 B         202 kB
+├ ƒ /how-to-register-for-event                193 B         202 kB
+├ ƒ /login                                  10.8 kB         172 kB
+├ ● /metrics/[id]                           8.97 kB         200 kB
+├   ├ /metrics/1
+├   ├ /metrics/2
+├   └ /metrics/3
+├ ƒ /my-bookings                              177 B         103 kB
+├ ƒ /my-registrations                         177 B         103 kB
+├ ƒ /notifications                            177 B         103 kB
+├ ƒ /onboarding                             11.5 kB         203 kB
+├ ƒ /organizer                                137 B         130 kB
+├ ƒ /portfolio                              5.15 kB         196 kB
+├ ƒ /previous-events                        2.72 kB         196 kB
+├ ƒ /pricing                                 9.3 kB         200 kB
+├ ƒ /privacy                                2.52 kB         196 kB
+├ ƒ /profile                                  177 B         103 kB
+├ ƒ /reception-and-farewell                   193 B         202 kB
+├ ƒ /register                               7.99 kB         165 kB
+├ ƒ /registration/confirmation/[reference]  2.74 kB         197 kB
+├ ƒ /reset-password                         2.88 kB         125 kB
+├ ○ /robots.txt                               177 B         103 kB
+├ ƒ /signup                                 12.9 kB         217 kB
+├ ƒ /terms                                  2.52 kB         196 kB
+├ ƒ /tickets                                  177 B         103 kB
+├ ƒ /upcoming-events                        2.67 kB         196 kB
+├ ƒ /user                                     177 B         103 kB
+├ ƒ /verify-email                           3.91 kB         126 kB
+└ ƒ /why-us                                   177 B         103 kB
++ First Load JS shared by all                103 kB
+  ├ chunks/2626-105d1fe6319e70d5.js         46.1 kB
+  ├ chunks/d9b7d7fc-74e367674e4ba444.js     54.2 kB
+  └ other shared chunks (total)             2.24 kB
+
+Route (pages)                                  Size  First Load JS
+┌ ƒ /privacy-policy                           255 B         101 kB
+├ ƒ /sitemap.xml                              252 B         101 kB
+└ ƒ /terms-and-conditions                     258 B         101 kB
++ First Load JS shared by all                101 kB
+  ├ chunks/framework-20ff52009541bd81.js    59.8 kB
+  ├ chunks/main-21e65b529098957a.js         38.6 kB
+  └ other shared chunks (total)             2.52 kB
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+Exit code: 0

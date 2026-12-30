@@ -1,0 +1,11 @@
+Command: git rev-parse --show-toplevel --absolute-git-dir
+D:/Development/Events/EventSystem
+D:/Development/Events/EventSystem/.git
+Exit code: 0
+Project has .git entry: False
+Command: git --no-optional-locks status --short -- .
+?? ./
+Exit code: 0
+Command: git ls-files --stage -- .
+Tracked entries: 0
+Exit code: 0

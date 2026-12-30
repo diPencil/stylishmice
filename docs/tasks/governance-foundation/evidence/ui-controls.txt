@@ -1,0 +1,3 @@
+Command: node docs/scripts/check-ui-controls.mjs
+PASS UI controls | 182 files scanned; 17 existing occurrences; 0 new
+Exit code: 0

@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "id": "21st-ai",
+      "repository": "https://github.com/21st-dev/skill.git",
+      "commit": "e650ae2cfa26182a8dbfd07f9e8036518ef522be",
+      "path": ".agents/skills/21st-ai",
+      "upstreamPaths": [
+        "LICENSE",
+        "README.md",
+        "skills"
+      ],
+      "entrypoints": [
+        "skills/21st/SKILL.md",
+        "skills/21st-design-sync/SKILL.md",
+        "skills/21st-registry/SKILL.md",
+        "skills/21st-video/SKILL.md"
+      ],
+      "files": 10,
+      "sha256": "b8e96654d3abc1078eab69a1ed607b6a62abf248cba3e3b4991abd4e3ce25b35"
+    },
+    {
+      "id": "agent-skills",
+      "repository": "https://github.com/addyosmani/agent-skills.git",
+      "commit": "abeb209c43eb9fff62ab078d48c16d8d11d6257c",
+      "path": ".agents/skills/agent-skills",
+      "upstreamPaths": [
+        "LICENSE",
+        "README.md",
+        "skills",
+        "references",
+        "scripts"
+      ],
+      "entrypoints": [
+        "skills/using-agent-skills/SKILL.md",
+        "skills/test-driven-development/SKILL.md",
+        "skills/code-simplification/SKILL.md",
+        "skills/performance-optimization/SKILL.md",
+        "skills/code-review-and-quality/SKILL.md"
+      ],
+      "files": 90,
+      "sha256": "5670bc23ffe39626fa158235c878af9643fd8707e7b46ea82d995196db3e5aa9"
+    },
+    {
+      "id": "rea",
+      "repository": "https://github.com/morluto/rea.git",
+      "commit": "ae777d7fb76a7d380790b55ecb2443d8a9589dd6",
+      "path": ".agents/skills/rea",
+      "upstreamPaths": [
+        "LICENSE",
+        "README.md",
+        "DISCLAIMER.md",
+        "mcp.json",
+        ".agents/skills"
+      ],
+      "entrypoints": [
+        ".agents/skills/reverse-engineer-anything/SKILL.md"
+      ],
+      "files": 26,
+      "sha256": "7b57e11fa7b4b66539999b0f7355b53ac3f57e2908bf8877b6efe56492fe8145"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "commit": "c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6",
+      "path": ".agents/skills/ui-ux-pro-max",
+      "upstreamPaths": [
+        "LICENSE",
+        "README.md",
+        ".claude/skills/ui-ux-pro-max"
+      ],
+      "entrypoints": [
+        ".claude/skills/ui-ux-pro-max/SKILL.md"
+      ],
+      "files": 95,
+      "sha256": "914a8d24ce7eb3fe6c666ec7e98bdd681499c5e134a15797893ebc862bd8bf61"
+    },
+    {
+      "id": "security-audit",
+      "repository": "https://github.com/cloudflare/security-audit-skill.git",
+      "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "path": ".agents/skills/security-audit",
+      "upstreamPaths": [
+        "LICENSE",
+        "README.md",
+        "skills/security-audit"
+      ],
+      "entrypoints": [
+        "skills/security-audit/SKILL.md"
+      ],
+      "files": 87,
+      "sha256": "3fcd55a59dbb65010acb7f50da06988179d6b09a3cf63df482644c97d2f763b9"
+    }
+  ]
+}

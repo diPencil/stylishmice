@@ -1,0 +1,3 @@
+Isolated baseline source with lockfile dependencies
+Command: node node_modules/typescript/bin/tsc --noEmit --incremental false --pretty false
+Exit code: 0

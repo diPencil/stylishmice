@@ -1,0 +1,8 @@
+Staged baseline verification
+PASS ignored and excluded path scan
+PASS credential signature scan; only URL matches are three reviewed synthetic registry fixtures in the pinned security audit tests
+PASS checked 5 published ZIP assets for excluded archive members
+PASS 308 staged skill files match approved bytes and expected count
+frontend smoke regressions passed
+PASS UI controls | 180 files scanned; 17 existing occurrences; 0 new
+PASS parent HEAD and index preserved by independent initialization

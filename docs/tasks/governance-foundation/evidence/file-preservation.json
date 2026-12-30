@@ -1,0 +1,6 @@
+{
+  "method": "SHA-256 file-byte comparison keyed by relative path, captured before and after governance setup",
+  "preexistingFiles": 3104,
+  "missing": [],
+  "changed": []
+}

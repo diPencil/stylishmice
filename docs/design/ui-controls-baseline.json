@@ -1,0 +1,16 @@
+{
+  "app/admin/registrations/create/page.tsx#input#dd3c94ace695b777735a9053213d4c17564040f9b43df5bd91490ae86a714133": 1,
+  "app/contact/page.tsx#input#37c2810a30e7352a856980ebc8ec6e1c2ee396fcaccb0d89e7b6da1f3b215742": 1,
+  "app/contact/page.tsx#select#75882dfd554f5da629b7e5cf2fa708dedee0dced0dc70543f5ee14df8b3ce694": 2,
+  "app/events/[slug]/page.tsx#textarea#e20bd57d79c35fbfe5ea8d62a99bbaefec12df1f40ba6afae6ec8ac28ba1dc34": 1,
+  "app/events/[slug]/register/page.tsx#select#1a34645c0c83d9bfe3037f5676dd81a5a76c29a9866b4e942b756a2d905eae15": 1,
+  "app/onboarding/page.tsx#select#75882dfd554f5da629b7e5cf2fa708dedee0dced0dc70543f5ee14df8b3ce694": 2,
+  "app/portfolio/page.tsx#input#37c2810a30e7352a856980ebc8ec6e1c2ee396fcaccb0d89e7b6da1f3b215742": 1,
+  "app/signup/page.tsx#input#92c52031bd861abb8143c37cc317c68f54cb7a535de5d2832addbd7417308205": 1,
+  "components/admin/shared/image-url-dropzone.tsx#input#723895ea653d9c874e37e9f08f669d2a47c422b14c7f2c775ee735bbb0bf91c8": 1,
+  "components/admin/shared/image-url-dropzone.tsx#input#15bc2a31a72df9a0280e78bb764712891c4552f9e5c7c507c4add69cd9bafb6a": 1,
+  "components/admin/users/users-manager.tsx#input#c10552534b5a080b88c26aebbcf91c411f117d8b07e78d9f448959fd5e315a5f": 1,
+  "components/doctor/doctor-registration-flow.tsx#select#75882dfd554f5da629b7e5cf2fa708dedee0dced0dc70543f5ee14df8b3ce694": 1,
+  "components/onboarding/video-source-selection.tsx#select#75882dfd554f5da629b7e5cf2fa708dedee0dced0dc70543f5ee14df8b3ce694": 2,
+  "components/portal/user-portal.tsx#input#3ef2c4fd99b4248c7b86debb5b959f209234bbad4de29a7c844f7fef494ccccf": 1
+}

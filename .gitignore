@@ -1,0 +1,56 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build artifacts and caches
+/.next/
+/.next-*/
+/out/
+/build/
+/dist/
+/hostinger-dist/
+/.turbo/
+/coverage/
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Local environment and credentials
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+credentials.json
+secrets.json
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Local legacy references
+/old-backend/
+/design-system/
+
+# Temporary and backup files
+/tmp/
+/temp/
+/backup/
+/backups/
+*.bak
+*.backup
+*.orig
+*.swp
+*.tmp
+*.sql

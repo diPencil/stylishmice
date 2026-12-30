@@ -1,0 +1,4 @@
+Command: node --input-type=module with the pre-move source copy and relocation map
+PASS content parity | 279 original source files, 132 import-only file edits, 911 resolved local references; exact match after canonicalizing references.
+PASS path parity | 125 relocations; 0 missing or additional source files.
+Exit code: 0

@@ -1,0 +1,3 @@
+Command: node scripts/test-asset-url.mjs
+frontend smoke regressions passed
+Exit code: 0
