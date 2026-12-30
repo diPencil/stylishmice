@@ -1,0 +1,3 @@
+Command: compare all platformApi member definitions against Git
+PASS all 139 platformApi method definitions and order match the Git baseline.
+Exit code: 0

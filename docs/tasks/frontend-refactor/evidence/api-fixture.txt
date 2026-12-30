@@ -1,0 +1,3 @@
+Command: node docs/scripts/test-platform-api.mjs
+PASS platform API fixture: browser origin, auth, envelope, cache invalidation, form upload, and HTTP errors.
+Exit code: 0

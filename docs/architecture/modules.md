@@ -21,6 +21,8 @@ The approved target stack is Next.js App Router, Prisma, MySQL, and mobile-ready
 - Put shared database and infrastructure adapters in `server/`, and future schema and migrations under `prisma/`. Domain services own orchestration. New components reuse the existing design controls.
 - Document interface changes and verified state transitions with the [constitution](../constitution.md), [ERD](../ERD.md), [design system](../DESIGN_SYSTEM.md), and [workflow](../workflow.md). [Project guide](../project-guide.md) describes the current API transport.
 
+The current frontend imports the stable [platform API facade](../../lib/platform-api.ts). Domain request definitions live behind it, and one [transport](../../lib/platform-api/transport.ts) owns the legacy JSON envelopes, authentication headers, upload handling, and public cache.
+
 ## Frontend component placement
 
 | Area | Placement |
