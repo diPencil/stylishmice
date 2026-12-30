@@ -1,0 +1,8 @@
+Built application smoke via Chrome DevTools and a loopback-only API fixture
+PASS account alias redirect
+PASS admin overview actions and attendee detail render with authorized fixture data
+PASS website content tabs preserve a draft and the existing save action sends it
+PASS employee without required permissions is denied access to admin settings
+PASS customer portal renders authenticated Arabic RTL and loads registration records
+PASS no uncaught browser exceptions in exercised screens
+Exit code: 0

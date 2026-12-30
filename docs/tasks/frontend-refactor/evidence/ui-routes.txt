@@ -1,0 +1,3 @@
+Command: compare the final frontend build to the saved routing manifests
+PASS 90 app and 6 Pages Router mappings, redirects, and rewrites match the baseline.
+Exit code: 0

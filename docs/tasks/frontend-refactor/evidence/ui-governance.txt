@@ -1,0 +1,19 @@
+Command: node docs/scripts/verify-project.mjs
+PASS Governance documentation | 20 first-party Markdown files, 229 internal links; English script check passed
+  21st-ai e650ae2cfa26182a8dbfd07f9e8036518ef522be (10 files)
+  agent-skills abeb209c43eb9fff62ab078d48c16d8d11d6257c (90 files)
+  rea ae777d7fb76a7d380790b55ecb2443d8a9589dd6 (26 files)
+  ui-ux-pro-max c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6 (95 files)
+  security-audit ff8913ca900023b4b50b7d0db54fb9c321d7d29f (87 files)
+PASS Vendored skills | 5 pinned skill snapshots match the lock
+PASS Independent Git boundary | D:/Development/Events/EventSystem/stylishmice (Git directory D:/Development/Events/EventSystem/stylishmice/.git)
+Exit code: 0
+Command: node docs/scripts/check-ui-controls.mjs
+PASS UI controls | 202 files scanned; 17 existing occurrences; 0 new
+Exit code: 0
+Command: node docs/scripts/test-platform-api.mjs
+PASS platform API fixture: browser origin, auth, envelope, cache invalidation, form upload, and HTTP errors.
+Exit code: 0
+Command: node docs/scripts/test-asset-url.mjs
+frontend smoke regressions passed
+Exit code: 0

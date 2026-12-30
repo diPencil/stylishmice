@@ -21,6 +21,7 @@ The [manifest](../package.json) and [lockfile](../package-lock.json) define depe
 | `npm ci` | Install the locked application dependencies. |
 | `npm run dev` | Start the active frontend on port 3002. |
 | `npm run test:smoke` | Run asset URL and registration-prefill assertions. |
+| `node docs/scripts/test-platform-api.mjs` | Verify the [platform API transport fixtures](scripts/test-platform-api.mjs) after installing locked dependencies. Requests are intercepted in memory. |
 | `npm run build:next` | Build Next.js in standalone mode. Use this to check compilation without replacing an existing deployment bundle. |
 | `npm run build` | Run smoke assertions and the Next.js build, then regenerate the Hostinger bundle. |
 

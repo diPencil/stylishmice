@@ -12,5 +12,5 @@
   "components/admin/users/users-manager.tsx#input#c10552534b5a080b88c26aebbcf91c411f117d8b07e78d9f448959fd5e315a5f": 1,
   "components/doctor/doctor-registration-flow.tsx#select#75882dfd554f5da629b7e5cf2fa708dedee0dced0dc70543f5ee14df8b3ce694": 1,
   "components/onboarding/video-source-selection.tsx#select#75882dfd554f5da629b7e5cf2fa708dedee0dced0dc70543f5ee14df8b3ce694": 2,
-  "components/portal/user-portal.tsx#input#3ef2c4fd99b4248c7b86debb5b959f209234bbad4de29a7c844f7fef494ccccf": 1
+  "components/portal/customer/portal-account.tsx#input#3ef2c4fd99b4248c7b86debb5b959f209234bbad4de29a7c844f7fef494ccccf": 1
 }

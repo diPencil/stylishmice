@@ -1,0 +1,7 @@
+Command: compare relocated screen declarations and settings markup against the Git baseline
+PASS components/admin/details/live-detail-pages.tsx: 24 declarations preserved.
+PASS components/portal/user-portal.tsx: 52 declarations preserved.
+PASS app/admin/page.tsx: 31 declarations preserved.
+PASS components/admin/documents/certificates-manager.tsx: 14 declarations preserved.
+PASS website settings: 62 state/effect/callback declarations and 9 tab bodies match the baseline.
+Exit code: 0

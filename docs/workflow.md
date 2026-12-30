@@ -53,3 +53,7 @@ Initialized Git inside Stylish MICE, added the owner-provided origin, and verifi
 ### Frontend boundaries and documentation consolidation
 
 Placed shared and feature code with its owners and moved smoke verification under engineering governance. Consolidated setup, architecture, migration checks, and deployment guidance into their governing documents. See the [delivery report](tasks/frontend-boundaries/report.md).
+
+### Frontend domain refactor
+
+Separated API domains from transport and separated the larger admin and customer screens by responsibility. Verified the compatibility facade, permissions, and route parity using the [frontend refactoring delivery](tasks/frontend-refactor/report.md).
