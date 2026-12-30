@@ -32,8 +32,8 @@ These findings come from the pre-governance frontend audit. Each remains open. S
 | R-07 | Medium | [Uploads](../components/admin/shared/image-url-dropzone.tsx) use browser MIME checks and allow data URLs. [Email settings](../components/admin/settings/email-settings-panel.tsx) expose connection tests. | Recover storage, input and outbound controls, limits, secret handling, and asset visibility requirements. |
 | R-08 | Medium | [Admin overview](../app/admin/page.tsx) aggregates bounded lists and can render empty results after API errors. | Define authoritative scoped aggregates and explicit unavailable states. |
 | R-09 | Medium | [Analytics](../app/analytics/page.tsx) includes fixtures, [onboarding](../app/onboarding/page.tsx) has camera credential copy, and [portfolio](../app/portfolio/page.tsx) uses bundled access codes. | Decide which old routes are retained, redirected, replaced, or retired. Protect materials that require real access control. |
-| R-10 | Medium | [API parsing](../lib/platform-api.ts) uses unchecked response shapes and inconsistent envelopes. Form validation varies. Current [smoke assertions](../scripts/test-asset-url.mjs) cover helper behavior only. | Capture API examples and introduce runtime validation and workflow tests when authorized. |
-| R-11 | Low | [Language state](../contexts/language-context.tsx) and [styles](../app/globals.css) use mixed translation and timing patterns. Legacy routes, imagery, animation, fonts, and browser PDF rendering need responsive and performance verification. | Verify both locales, accessibility and print output, and establish measured performance baselines. |
+| R-10 | Medium | [API parsing](../lib/platform-api.ts) uses unchecked response shapes and inconsistent envelopes. Form validation varies. Current [smoke assertions](scripts/test-asset-url.mjs) cover helper behavior only. | Capture API examples and introduce runtime validation and workflow tests when authorized. |
+| R-11 | Low | [Language state](../components/providers/language-provider.tsx) and [styles](../app/globals.css) use mixed translation and timing patterns. Legacy routes, imagery, animation, fonts, and browser PDF rendering need responsive and performance verification. | Verify both locales, accessibility and print output, and establish measured performance baselines. |
 | R-12 | Medium | [Deployment and setup](project-guide.md) describe divergent layouts. The [Git baseline](tasks/git-baseline/report.md) established an independent repository. The local legacy backend is a reference, and its schema and data have not been verified for migration. | Confirm authorized source-of-truth inputs before migration. |
 
 ## Delivery log
@@ -49,3 +49,7 @@ Grouped the component root, shared UI primitives, and admin feature components. 
 ### Independent Git baseline
 
 Initialized Git inside Stylish MICE, added the owner-provided origin, and verified parent HEAD and index preservation. Added exclusions for the local reference backend, secrets, dependencies, generated artifacts, and backups. See the [baseline report](tasks/git-baseline/report.md).
+
+### Frontend boundaries and documentation consolidation
+
+Placed shared and feature code with its owners and moved smoke verification under engineering governance. Consolidated setup, architecture, migration checks, and deployment guidance into their governing documents. See the [delivery report](tasks/frontend-boundaries/report.md).

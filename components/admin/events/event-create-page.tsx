@@ -19,7 +19,7 @@ import { apiAssetUrl, platformApi } from "@/lib/platform-api"
 import { enabledCurrencyRates, formatCurrencyAmount, readCurrencySettings, type CurrencyRate, type CurrencySettings } from "@/lib/currency-settings"
 import { cn } from "@/lib/utils"
 import { toast } from "sonner"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { adminT } from "@/lib/admin-translations"
 
 type CreateEventForm = {

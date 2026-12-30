@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/displa
 import { Badge } from "@/components/ui/display/badge"
 import { Progress } from "@/components/ui/feedback/progress"
 import { platformApi } from "@/lib/platform-api"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { adminT, adminStatusT } from "@/lib/admin-translations"
 import { format } from "date-fns"
 import { useAdminPermissions } from "@/components/admin/layout/admin-shell"

@@ -2,7 +2,7 @@
 
 import { BadgeCheck } from "lucide-react"
 import { EventCard, PublicPageFrame, PublicPageHero } from "@/components/public/page-building-blocks"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { useEffect, useState } from "react"
 import { platformApi, apiAssetUrl } from "@/lib/platform-api"
 import { eventTypeLabel } from "@/lib/event-type-label"

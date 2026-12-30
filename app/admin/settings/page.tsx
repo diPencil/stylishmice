@@ -1,6 +1,6 @@
 "use client"
 
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { adminT } from "@/lib/admin-translations"
 import { AdminPageHeader } from "@/components/admin/shared/admin-primitives"
 import { ThemeSettingsPanel } from "@/components/admin/settings/theme-settings-panel"

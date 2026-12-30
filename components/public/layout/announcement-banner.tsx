@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import { Rocket } from "lucide-react"
 import Link from "next/link" // Assuming Link is from next/link based on href and usage
 
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 
 export function AnnouncementBanner() {
     const { isRtl } = useLanguage()

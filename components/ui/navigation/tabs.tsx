@@ -4,7 +4,7 @@ import * as React from 'react'
 import * as TabsPrimitive from '@radix-ui/react-tabs'
 
 import { cn } from '@/lib/utils'
-import { useLanguage } from '@/contexts/language-context'
+import { useLanguage } from '@/components/providers/language-provider'
 
 const Tabs = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Root>,

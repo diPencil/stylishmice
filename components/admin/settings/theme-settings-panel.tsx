@@ -13,11 +13,11 @@ import { Slider } from "@/components/ui/forms/slider"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/navigation/tabs"
 import { ConfirmAction } from "@/components/admin/shared/confirm-action"
 import { ImageUrlDropzone } from "@/components/admin/shared/image-url-dropzone"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { adminT } from "@/lib/admin-translations"
 import { platformApi } from "@/lib/platform-api"
 import { applyPlatformTheme, cleanPlatformThemeAssets, defaultPlatformTheme, platformFontStack, platformThemeAssetUrl, platformThemeStorageKey } from "@/lib/platform-theme"
-import type { PlatformThemeSettings } from "@/types/platform"
+import type { PlatformThemeSettings } from "@/contracts/platform-settings"
 
 const defaultTheme = defaultPlatformTheme
 const applyTheme = applyPlatformTheme

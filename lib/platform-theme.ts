@@ -1,4 +1,4 @@
-import type { PlatformThemeSettings } from "@/types/platform"
+import type { PlatformThemeSettings } from "@/contracts/platform-settings"
 import { backendAssetUrl, cacheableBackendAssetUrl } from "@/lib/asset-url"
 
 export const platformThemeStorageKey = "stylish-holidays-theme-settings"

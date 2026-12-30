@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/actions/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/display/card"
 import { Input } from "@/components/ui/forms/input"
 import { Label } from "@/components/ui/forms/label"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { platformApi } from "@/lib/platform-api"
 
 export default function ForgotPasswordPage() {

@@ -1,6 +1,6 @@
 "use client"
 
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 
 type TableDateTimeProps = {
   value?: string

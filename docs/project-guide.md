@@ -2,23 +2,39 @@
 
 ## Brownfield baseline
 
-The current system is a Next.js App Router frontend with React, strict TypeScript, Tailwind, Radix-based controls, and some Pages Router entries. Source lives at the workspace root. The historical [overview](../PROJECT_OVERVIEW.md) and [setup notes](../SETUP.md) describe the former Laravel layout. The local `frontend/` directory is empty and the Laravel backend is absent. Existing generated `out/` and `hostinger-dist/` artifacts do not establish source or deployment status.
+The current system is a Next.js App Router frontend with React, strict TypeScript, Tailwind, Radix-based controls, and some Pages Router entries. Source lives at the workspace root. The application serves a bilingual public event website, a customer dashboard, and an admin dashboard. It currently uses a configured Laravel-compatible API. The local reference backend provides migration evidence once its revision and behavior are verified. Existing generated `out/` and `hostinger-dist/` artifacts do not establish source or deployment status.
 
 | Location | Purpose |
 | --- | --- |
 | [app](../app) and [pages](../pages) | Public marketing, signup, event checkout, customer and admin screens, legacy pages, and SEO endpoints. |
-| [components](../components) and [contexts](../contexts) | Shared controls, feature UI, session-facing composition, language, and onboarding. |
-| [lib](../lib), [types](../types), and [hooks](../hooks) | API transport, client session and permissions, typed settings, defaults, and UI helpers. |
+| [components](../components) | Shared controls and UI hooks, cross-application providers, and feature UI including onboarding state. |
+| [lib](../lib) and [contracts](../contracts) | API transport, client session and permissions, defaults, and shared settings and reporting types. |
 | [public](../public), [app styling](../app/globals.css), and [design contract](DESIGN_SYSTEM.md) | Static media, runtime tokens, and Brownfield UI governance. |
+| [Operational scripts](../scripts) and [governance scripts](scripts) | Local startup, static export serving, and Hostinger packaging. Governance checks and smoke assertions live under `docs/scripts`. |
 
 ## Local verification and runtime
 
-The [manifest](../package.json) and [lockfile](../package-lock.json) define dependency versions. Establish a supported Node/npm runtime for the approved deployment environment. From the source root, `npm ci` installs the locked dependencies, `npm run dev` starts port 3002, and `npm run build:next` builds Next.js. `npm run build` also runs the existing smoke assertions and regenerates the Hostinger bundle. The local startup script still targets the old Node backend layout and needs a separate migration decision.
+The [manifest](../package.json) and [lockfile](../package-lock.json) define dependency versions. Establish a supported Node/npm runtime for the approved deployment environment. Run these commands from the repository root.
 
-Set `NEXT_PUBLIC_API_BASE_URL` to an authorized non-production endpoint before starting or rendering the app. The current [API origin helper](../lib/asset-url.js), root metadata, and sitemap have a production fallback. The [Next config](../next.config.mjs) rewrites `/api/*` and `/uploads/*` when the API origin is configured. No public environment variable should contain a secret. Deployment remains subject to owner approval and the [workflow](workflow.md).
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install the locked application dependencies. |
+| `npm run dev` | Start the active frontend on port 3002. |
+| `npm run test:smoke` | Run asset URL and registration-prefill assertions. |
+| `npm run build:next` | Build Next.js in standalone mode. Use this to check compilation without replacing an existing deployment bundle. |
+| `npm run build` | Run smoke assertions and the Next.js build, then regenerate the Hostinger bundle. |
+
+Set `NEXT_PUBLIC_API_BASE_URL` to an authorized non-production endpoint in the root local environment or shell before starting or rendering the app. The [API origin helper](../lib/asset-url.js), root metadata, and sitemap have a production fallback. The [Next config](../next.config.mjs) rewrites `/api/*` and `/uploads/*` when the API origin is configured. The historical [startup helper](../scripts/start-local.ps1) targets the old Node backend layout. Use the package commands for the active frontend.
+
+## Deployment and migration readiness
+
+- Confirm the approved hosting platform, MySQL variant and version, and Node runtime. Previous XAMPP and Hostinger MySQL assumptions require confirmation before a migration or hosting change.
+- Validate deployment variable names in a non-production environment. Keep credentials in the environment manager, and keep local environment files, uploads, databases, logs, dependencies, and generated artifacts out of Git.
+- Verify allowed origins and CORS on the actual deployment topology, especially any external browser client. Run production-mode compilation and inspect deployment artifacts for exclusions before deployment.
+- Rehearse the database import against authorized sanitized data. Reconcile counts, old identifiers, financial totals by currency, document references, and storage assets. Record the backup, rollback, and verification steps in the [workflow](workflow.md). Use the [ERD](ERD.md) for schema evidence requirements.
 
 ## Target and evidence
 
 The legacy design reference and reference backend are local-only directories excluded from Git, TypeScript discovery, Next.js deployment tracing, and Hostinger packaging. The [official design system](DESIGN_SYSTEM.md) defines UI governance for the active application.
 
-Use the [module map](architecture/modules.md) and [engineering constitution](constitution.md) for the unified Next.js direction. Consult the [ERD](ERD.md) for data evidence and the [skill registry](tooling/skills.md) for tools. See [README](../README.md) for governance check commands and the [Git evidence](tasks/governance-foundation/evidence/git-boundary.txt) for the observed repository root.
+Use the [module map](architecture/modules.md) and [engineering constitution](constitution.md) for the unified Next.js direction. Consult the [skill registry](tooling/skills.md) for tools, [README](../README.md) for governance check commands, and the [Git baseline](tasks/git-baseline/report.md) for the independent repository.

@@ -7,7 +7,7 @@ import { useEffect, useState } from "react"
 import { BadgeCheck, Banknote, CalendarDays, Ticket } from "lucide-react"
 import { PublicPageFrame } from "@/components/public/page-building-blocks"
 import { Button } from "@/components/ui/actions/button"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { platformApi } from "@/lib/platform-api"
 import { useAuthSession } from "@/lib/auth-session"
 

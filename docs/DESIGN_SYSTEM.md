@@ -16,4 +16,6 @@ Use shared Input, Textarea, Label, Select, Checkbox, Radio Group, Switch, Calend
 
 Every control needs an accessible name, programmatically associated errors and help, visible focus, and distinct disabled/loading states where relevant. Target WCAG 2.2 AA. Review keyboard operation, focus return, contrast, touch targets, error announcements, zoom, and reduced motion. Check Arabic RTL and English LTR on small phones and desktop, with particular attention to tables, calendars, dialogs, and bidirectional text.
 
+Verify dashboard layout at representative widths of 360, 390, 768, 1024, and 1440 px. Keep primary actions reachable on touch screens and check mobile sidebars and wide tables. Use the existing language provider and translation conventions for new visible copy.
+
 Use the [module map](architecture/modules.md) and [workflow](workflow.md) for placement and delivery evidence.

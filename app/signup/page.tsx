@@ -20,12 +20,12 @@ import {
   accountPayload,
 } from "@/components/account/account-form-fields"
 import { AuthBrandHeadline } from "@/components/auth/auth-brand-headline"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { notifyAuthSessionChanged } from "@/lib/auth-session"
 import { applyCountryDialCode } from "@/lib/country-dial-codes"
 import { apiAssetUrl, platformApi } from "@/lib/platform-api"
 import { normalizePlatformTheme, platformThemeAssetUrl, readSavedPlatformTheme, resolvePlatformTheme } from "@/lib/platform-theme"
-import type { PlatformThemeSettings } from "@/types/platform"
+import type { PlatformThemeSettings } from "@/contracts/platform-settings"
 
 const copy = {
   en: {

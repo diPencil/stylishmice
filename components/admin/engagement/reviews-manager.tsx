@@ -31,7 +31,7 @@ import {
 import { PaginationControls } from "@/components/admin/shared/table-pagination"
 import { useAdminPermissions } from "@/components/admin/layout/admin-shell"
 import { TableDateTime } from "@/components/admin/shared/table-date-time"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { adminStatusT, adminT } from "@/lib/admin-translations"
 import { platformApi } from "@/lib/platform-api"
 import { cn } from "@/lib/utils"

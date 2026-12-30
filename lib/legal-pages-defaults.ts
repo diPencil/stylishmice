@@ -1,4 +1,4 @@
-import type { LegalContentSection, LegalPageSettings, LegalPagesSettings } from "@/types/platform"
+import type { LegalContentSection, LegalPageSettings, LegalPagesSettings } from "@/contracts/platform-settings"
 
 const TERMS_HERO_IMAGE = "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=2000&auto=format&fit=crop"
 const PRIVACY_HERO_IMAGE = "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2000&auto=format&fit=crop"

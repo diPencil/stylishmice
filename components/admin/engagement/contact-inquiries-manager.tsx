@@ -15,7 +15,7 @@ import { Textarea } from "@/components/ui/forms/textarea"
 import { AdminPageHeader, MetricCard } from "@/components/admin/shared/admin-primitives"
 import { PaginationControls } from "@/components/admin/shared/table-pagination"
 import { TableDateTime } from "@/components/admin/shared/table-date-time"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { platformApi } from "@/lib/platform-api"
 
 type ContactInquiryStatus = "new" | "in_progress" | "waiting_for_customer" | "resolved" | "closed"

@@ -17,9 +17,9 @@ import { cn } from "@/lib/utils"
 import { publicNavLinks } from "@/lib/public-pages-content"
 import { apiAssetUrl, platformApi } from "@/lib/platform-api"
 import { normalizeSiteContentSettings, DEFAULT_FEATURES_SECTION, DEFAULT_INFORMATION_SECTION_UPCOMING, DEFAULT_INFORMATION_SECTION_PREVIOUS, DEFAULT_EVENTS_INSPIRE_SECTION, DEFAULT_CONTACT_PAGE_SETTINGS, DEFAULT_HOMEPAGE_FINAL_CTA, DEFAULT_HOMEPAGE_REQUEST_SETUP, DEFAULT_ABOUT_PAGE_SETTINGS, DEFAULT_LEGAL_PAGES_SETTINGS, DEFAULT_FOOTER_LINKS, DEFAULT_FOOTER_LEGAL_LINKS, normalizeFooterLinks, normalizeFooterLegalLinks } from "@/lib/site-content-defaults"
-import type { EventInformationSectionSettings as TS_EventInformationSectionSettings, EventPageSettingsWithInfo as TS_EventPageSettings } from "@/types/platform"
-import type { AboutCapabilityCard, AboutImageItem, AboutPageSettings, AboutPrincipleItem, AboutTeamMember, AboutValuePoint, ContactBenefitCardSettings, ContactInformationCardSettings, ContactPageSettings, FeaturesSectionHeaderSettings, HomepageFinalCtaSettings, HomepageGalleryImage, HomepageInspireSectionSettings, HomepageRequestSetupSettings, HomepageRequestSetupStatCard, HomepageTimelineItem, LegalContentSection, LegalPageSettings, LegalPagesSettings } from "@/types/platform"
-import { useLanguage } from "@/contexts/language-context"
+import type { EventInformationSectionSettings as TS_EventInformationSectionSettings, EventPageSettingsWithInfo as TS_EventPageSettings } from "@/contracts/platform-settings"
+import type { AboutCapabilityCard, AboutImageItem, AboutPageSettings, AboutPrincipleItem, AboutTeamMember, AboutValuePoint, ContactBenefitCardSettings, ContactInformationCardSettings, ContactPageSettings, FeaturesSectionHeaderSettings, HomepageFinalCtaSettings, HomepageGalleryImage, HomepageInspireSectionSettings, HomepageRequestSetupSettings, HomepageRequestSetupStatCard, HomepageTimelineItem, LegalContentSection, LegalPageSettings, LegalPagesSettings } from "@/contracts/platform-settings"
+import { useLanguage } from "@/components/providers/language-provider"
 import { adminT } from "@/lib/admin-translations"
 
 type MenuItemSettings = {
@@ -54,7 +54,7 @@ export type FeatureCard = {
   descAr: string
 }
 
-// Use canonical types from frontend/types/platform.ts
+// Use canonical platform settings contracts.
 type EventPageSettings = TS_EventPageSettings
 
 type EventInformationSectionSettings = TS_EventInformationSectionSettings

@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/overlays/dialog"
 import { Button } from "@/components/ui/actions/button"
 import { Download, Printer } from "lucide-react"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { QRCodeSVG } from "qrcode.react"
 import countries from "i18n-iso-countries"
 import ar from "i18n-iso-countries/langs/ar.json"

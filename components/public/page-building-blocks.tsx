@@ -5,7 +5,7 @@ import { ArrowRight, CalendarDays, CheckCircle2, MapPin, Star, Ticket, Users } f
 import { Navbar } from "@/components/public/layout/navbar"
 import { Footer } from "@/components/public/layout/footer"
 import { Button } from "@/components/ui/actions/button"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { apiAssetUrl } from "@/lib/platform-api"
 import { eventTypeLabel } from "@/lib/event-type-label"
 import { cn } from "@/lib/utils"

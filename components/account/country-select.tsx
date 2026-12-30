@@ -6,7 +6,7 @@ import ar from "i18n-iso-countries/langs/ar.json"
 import en from "i18n-iso-countries/langs/en.json"
 import { Label } from "@/components/ui/forms/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/forms/select"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { countryDialCode } from "@/lib/country-dial-codes"
 
 countries.registerLocale(ar)

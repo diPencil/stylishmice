@@ -1,6 +1,6 @@
 "use client"
 
-import { useOnboarding } from "@/contexts/onboarding-context"
+import { useOnboarding } from "./onboarding-context"
 import { Check, Video, Settings, FileText, FileCheck } from "lucide-react"
 
 export function OnboardingProgress() {

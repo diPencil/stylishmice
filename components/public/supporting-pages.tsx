@@ -4,7 +4,7 @@ import Link from "next/link"
 import { ArrowRight, BadgeCheck, CalendarDays, CheckCircle2, CircleHelp, ClipboardCheck, DoorOpen, Headphones, MapPin, QrCode, Ticket } from "lucide-react"
 import { PublicPageFrame, PublicPageHero } from "@/components/public/page-building-blocks"
 import { Button } from "@/components/ui/actions/button"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { cn } from "@/lib/utils"
 import type { LucideIcon } from "lucide-react"
 

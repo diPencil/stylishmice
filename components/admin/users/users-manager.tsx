@@ -61,7 +61,7 @@ import { apiAssetUrl, platformApi } from "@/lib/platform-api"
 import { cn } from "@/lib/utils"
 import { CountrySelect } from "@/components/account/country-select"
 import { applyCountryDialCode } from "@/lib/country-dial-codes"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import {
   AccountFormFields,
   createAccountFormDefaults,

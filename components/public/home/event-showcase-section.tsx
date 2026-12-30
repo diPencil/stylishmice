@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Badge } from "@/components/ui/display/badge"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { AnimatedCtaButton } from "@/components/ui/actions/animated-cta-button"
 import { apiAssetUrl } from "@/lib/platform-api"
 import { eventTypeLabel } from "@/lib/event-type-label"

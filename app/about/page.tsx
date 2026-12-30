@@ -5,11 +5,11 @@ import Link from "next/link"
 import { ArrowRight, BarChart3, CalendarDays, CheckCircle2, Linkedin, Mail, QrCode, Ticket, Users } from "lucide-react"
 import { PublicPageFrame, PublicPageHero } from "@/components/public/page-building-blocks"
 import { Button } from "@/components/ui/actions/button"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { apiAssetUrl, platformApi } from "@/lib/platform-api"
 import { DEFAULT_ABOUT_PAGE_SETTINGS, normalizeAboutPageSettings } from "@/lib/site-content-defaults"
 import { cn } from "@/lib/utils"
-import type { AboutCapabilityIcon, AboutPageSettings } from "@/types/platform"
+import type { AboutCapabilityIcon, AboutPageSettings } from "@/contracts/platform-settings"
 
 const capabilityIcons = {
   calendar: CalendarDays,

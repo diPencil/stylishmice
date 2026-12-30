@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Plus } from "lucide-react"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import Lottie from "lottie-react"
 import lottieQ2cj from "@/components/public/home/animation-data/Q2cjWdwW73.json"
 import { AnimatedCtaButton } from "@/components/ui/actions/animated-cta-button"

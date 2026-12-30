@@ -2,7 +2,13 @@
 
 import * as React from "react"
 import * as RechartsPrimitive from "recharts"
-import type { ChartConfig } from "@/types"
+
+interface ChartConfig {
+  [key: string]: {
+    label: string
+    color: string
+  }
+}
 
 interface ChartContextValue {
   config: ChartConfig

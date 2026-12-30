@@ -1,4 +1,4 @@
-import type { AboutPageSettings, ContactPageSettings, EventInformationSectionSettings, FeaturesSectionHeaderSettings, HomepageFinalCtaSettings, HomepageInspireSectionSettings, HomepageRequestSetupSettings } from "@/types/platform"
+import type { AboutPageSettings, ContactPageSettings, EventInformationSectionSettings, FeaturesSectionHeaderSettings, HomepageFinalCtaSettings, HomepageInspireSectionSettings, HomepageRequestSetupSettings } from "@/contracts/platform-settings"
 export { DEFAULT_LEGAL_PAGES_SETTINGS, DEFAULT_PRIVACY_PAGE_SETTINGS, DEFAULT_TERMS_PAGE_SETTINGS, normalizeLegalPageSettings, normalizeLegalPagesSettings } from "@/lib/legal-pages-defaults"
 import { DEFAULT_LEGAL_PAGES_SETTINGS, normalizeLegalPagesSettings } from "@/lib/legal-pages-defaults"
 

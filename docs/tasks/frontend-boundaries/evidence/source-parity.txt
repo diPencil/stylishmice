@@ -1,0 +1,6 @@
+Source and route comparison against Git baseline; normalized text line endings and manifest key order
+PASS 313 baseline source and asset paths: changes limited to import resolution, paths, unreferenced files, and type placement.
+PASS unchanged route and layout paths, runtime CSS, and operational scripts.
+Validated all 90 App Router mappings against the baseline source, disregarding manifest key order.
+PASS generated App Router, Pages Router, redirect, and rewrite manifests match the baseline.
+Exit code: 0

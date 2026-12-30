@@ -1,6 +1,6 @@
 # Entity relationship record
 
-**Status: database schema unverified.** The workspace includes [frontend DTOs](../types/platform.ts), [API call sites](../lib/platform-api.ts), and [historical Laravel notes](technical-annex-production-plan.md). Those sources describe UI data and intended behavior. The authoritative DDL, migrations, constraints, and sanitized database metadata are outside this workspace.
+**Status: database schema unverified.** The [platform settings contracts](../contracts/platform-settings.ts), [reporting DTOs](../contracts/admin-overview.ts), and [API call sites](../lib/platform-api.ts) describe data exchanged by the frontend. Establish the authoritative DDL, migrations, constraints, and sanitized schema metadata from approved reference material before modeling persistence.
 
 ```mermaid
 erDiagram

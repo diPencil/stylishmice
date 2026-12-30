@@ -10,7 +10,7 @@ const mandatory = [
   "docs/architecture/modules.md", "docs/DESIGN_SYSTEM.md", "docs/design/control-review.md",
   "docs/ERD.md", "docs/workflow.md", "docs/tooling/skills.md",
   "docs/tooling/skills.lock.json", "docs/design/ui-controls-baseline.json",
-  "docs/scripts/verify-project.mjs", "docs/scripts/check-ui-controls.mjs",
+  "docs/scripts/verify-project.mjs", "docs/scripts/check-ui-controls.mjs", "docs/scripts/test-asset-url.mjs",
 ];
 const approvedSources = {
   "21st-ai": "21st-dev/skill",

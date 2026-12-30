@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/actions/button"
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/overlays/dropdown-menu"
 import { Input } from "@/components/ui/forms/input"
 import { Label } from "@/components/ui/forms/label"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { platformApi } from "@/lib/platform-api"
 import { cn } from "@/lib/utils"
 

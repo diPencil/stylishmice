@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { useOnboarding } from "@/contexts/onboarding-context"
+import { useOnboarding } from "./onboarding-context"
 import { Button } from "@/components/ui/actions/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/navigation/tabs"
 import { Input } from "@/components/ui/forms/input"

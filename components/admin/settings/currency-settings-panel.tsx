@@ -12,7 +12,7 @@ import { Switch } from "@/components/ui/forms/switch"
 import { ConfirmAction } from "@/components/admin/shared/confirm-action"
 import { cn } from "@/lib/utils"
 import { platformApi } from "@/lib/platform-api"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { adminT } from "@/lib/admin-translations"
 
 type CurrencyCode = "USD" | "EGP" | "SAR" | "AED" | "EUR" | "GBP" | "KWD" | "QAR"

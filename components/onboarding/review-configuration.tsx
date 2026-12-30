@@ -1,6 +1,6 @@
 "use client"
 
-import { useOnboarding } from "@/contexts/onboarding-context"
+import { useOnboarding } from "./onboarding-context"
 import { Button } from "@/components/ui/actions/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/display/card"
 import { motion } from "framer-motion"

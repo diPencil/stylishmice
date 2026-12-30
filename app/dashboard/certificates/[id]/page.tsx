@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { platformApi } from "@/lib/platform-api"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { Button } from "@/components/ui/actions/button"
 import { Download, ArrowLeft, ArrowRight, Loader2, Printer } from "lucide-react"
 import { apiAssetUrl } from "@/lib/platform-api"

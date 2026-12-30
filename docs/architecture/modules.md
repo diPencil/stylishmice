@@ -28,7 +28,21 @@ The approved target stack is Next.js App Router, Prisma, MySQL, and mobile-ready
 | Shared UI | [components/ui](../../components/ui) groups controls into `actions`, `display`, `feedback`, `forms`, `hooks`, `layout`, `navigation`, and `overlays`. Import the individual module from its category. Place new registry-generated components in the appropriate category and update their imports as part of the same change. |
 | Admin | [components/admin](../../components/admin) groups attendance, documents, engagement, events and tickets, registrations, reporting, settings, users, and profile by feature. The shell lives in `layout`, cross-feature detail views in `details`, and admin-only controls in `shared`. |
 | Public website | [components/public](../../components/public) owns marketing pages and public building blocks. Use `layout` for the site navigation and footer, `home` for homepage sections and their animation data, and `booking` for the event brief form and result. |
-| Providers and existing feature UI | Shared React providers live in [components/providers](../../components/providers). Keep account fields, auth, certificates, doctor registration, event cards, onboarding, and the customer portal in their respective feature folders. |
+| Providers and existing feature UI | Shared React providers, including language and direction, live in [components/providers](../../components/providers). Keep account fields, auth, certificates, doctor registration, event cards, onboarding, and the customer portal in their respective feature folders. Onboarding state has feature ownership. |
 | Analytics and visual effects | [components/analytics](../../components/analytics) owns the legacy analytics shell and widgets. Share decorative animation components through [components/effects](../../components/effects). |
 
 Keep the root of `components/`, `components/ui/`, and `components/admin/` for feature or category folders. The [design system](../DESIGN_SYSTEM.md) defines the shared control contract.
+
+Reuse the canonical [UI hooks](../../components/ui/hooks) for shared viewport and toast state. Keep UI-only types next to their components and third-party shims with the features that use them. The [contracts directory](../../contracts) owns pure shared settings and reporting types.
+
+## Workflow parity requirements
+
+Use this checklist to verify the future migration against approved product rules and reference data. The frontend may expose controls for a workflow whose current backend behavior still requires confirmation.
+
+| Domain | Parity checks |
+| --- | --- |
+| Identity and access | Verify permissions per action and assigned event for admins, organizers, employees, and operational staff. Check doctor/customer ownership and determine whether kiosk access is a separate role or a permission. Preserve Chairman and Speaker where the approved role matrix requires them. |
+| Events and pricing | Verify event CRUD and status changes, venue and map data, media, registration windows, ticket and price periods, and per-event certificate templates. Confirm the country/nationality rule behind existing EGP/USD displays and preserve the booked amount and currency. |
+| Registration and payments | Cover public and back-office registration, transfer instructions, proof submission, payment and registration review, and the conditions for ticket issuance. Confirm whether bank transfer is the only supported method for the target release. |
+| Attendance and documents | Verify QR generation, check-in, duplicate/revoked scans, and download/print paths. Confirm kiosk lookup and printing scope. Preserve template fields for attendee name, event, date, and document number, along with issuance, export, and email resend where supported. |
+| Reporting | Reconcile registrations, payment status, revenue by currency, attendance, ticket performance, nationality, specialty, and certificate delivery. Use the established report definitions when verified. |

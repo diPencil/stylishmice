@@ -5,10 +5,10 @@ import Link from "next/link"
 import { ArrowRight, ImageIcon } from "lucide-react"
 import { DEFAULT_EVENTS_INSPIRE_SECTION } from "@/lib/site-content-defaults"
 import { apiAssetUrl } from "@/lib/platform-api"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { cn } from "@/lib/utils"
 import { AnimatedCtaButton } from "@/components/ui/actions/animated-cta-button"
-import type { HomepageGalleryImage, HomepageInspireSectionSettings } from "@/types/platform"
+import type { HomepageGalleryImage, HomepageInspireSectionSettings } from "@/contracts/platform-settings"
 
 type EventsInspireSectionProps = {
   settings?: Partial<HomepageInspireSectionSettings> | null

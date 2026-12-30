@@ -1,6 +1,6 @@
 "use client"
 
-import { useOnboarding } from "@/contexts/onboarding-context"
+import { useOnboarding } from "./onboarding-context"
 import { WelcomeScreen } from "./welcome-screen"
 import { FeaturesOverview } from "./features-overview"
 import { TemplateSelection } from "./template-selection"

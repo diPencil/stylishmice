@@ -24,7 +24,7 @@ import {
 } from "@/components/ui/forms/select"
 import { Card, CardContent } from "@/components/ui/display/card"
 import { SuccessModal } from "./success-modal"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { ChevronsRight } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import countries from "i18n-iso-countries"
@@ -33,7 +33,7 @@ import en from "i18n-iso-countries/langs/en.json"
 import { countryDialCode } from "@/lib/country-dial-codes"
 import { platformApi } from "@/lib/platform-api"
 import { DEFAULT_HOMEPAGE_REQUEST_SETUP } from "@/lib/site-content-defaults"
-import type { HomepageRequestSetupSettings } from "@/types/platform"
+import type { HomepageRequestSetupSettings } from "@/contracts/platform-settings"
 
 countries.registerLocale(ar)
 countries.registerLocale(en)

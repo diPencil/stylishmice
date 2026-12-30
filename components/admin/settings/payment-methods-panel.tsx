@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/forms/switch"
 import { Badge } from "@/components/ui/display/badge"
 import { ConfirmAction } from "@/components/admin/shared/confirm-action"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { platformApi } from "@/lib/platform-api"
 import { cn } from "@/lib/utils"
 import { toast } from "sonner"

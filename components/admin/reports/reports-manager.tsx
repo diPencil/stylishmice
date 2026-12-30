@@ -13,7 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/naviga
 import { AdminPageHeader, MetricCard, TableSearch } from "@/components/admin/shared/admin-primitives"
 import { PaginationControls, useTablePagination } from "@/components/admin/shared/table-pagination"
 import { TableDateTime } from "@/components/admin/shared/table-date-time"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { adminT } from "@/lib/admin-translations"
 import { platformApi } from "@/lib/platform-api"
 import { cn } from "@/lib/utils"

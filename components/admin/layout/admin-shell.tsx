@@ -40,14 +40,14 @@ import {
 } from "@/components/ui/overlays/dropdown-menu"
 import { Input } from "@/components/ui/forms/input"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/overlays/sheet"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { adminT } from "@/lib/admin-translations"
 import { canAccessAdminRoute, isAllowed, isStaffRole, userPermissionKeys, type PermissionKey, type PermissionRule } from "@/lib/admin-permissions"
 import { notifyAuthSessionChanged } from "@/lib/auth-session"
 import { apiAssetUrl, platformApi } from "@/lib/platform-api"
 import { platformThemeAssetUrl, readSavedPlatformTheme, resolvePlatformTheme } from "@/lib/platform-theme"
 import { cn } from "@/lib/utils"
-import type { PlatformThemeSettings } from "@/types/platform"
+import type { PlatformThemeSettings } from "@/contracts/platform-settings"
 
 const defaultTheme: PlatformThemeSettings = {
   primaryColor: "#EA580C",

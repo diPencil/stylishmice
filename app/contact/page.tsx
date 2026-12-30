@@ -25,14 +25,14 @@ import { Label } from "@/components/ui/forms/label"
 import { Textarea } from "@/components/ui/forms/textarea"
 import { apiAssetUrl, platformApi } from "@/lib/platform-api"
 import { DEFAULT_CONTACT_PAGE_SETTINGS, normalizeContactPageSettings } from "@/lib/site-content-defaults"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { cn } from "@/lib/utils"
 import type {
   ContactBenefitCardSettings,
   ContactCardIcon,
   ContactInformationCardSettings,
   ContactPageSettings,
-} from "@/types/platform"
+} from "@/contracts/platform-settings"
 
 type ContactInquiryType =
   | "general"

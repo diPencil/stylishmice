@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
-import { backendAssetUrl } from "../lib/asset-url.js"
-import { applyAccountRegistrationPrefill } from "../lib/registration-prefill.js"
+import { backendAssetUrl } from "../../lib/asset-url.js"
+import { applyAccountRegistrationPrefill } from "../../lib/registration-prefill.js"
 
 const productionApi = "https://api.stylishmice.com"
 

@@ -1,0 +1,5 @@
+Built frontend runtime smoke via Chrome DevTools and a loopback-only Next.js instance
+PASS existing account and privacy redirects on the built server
+PASS public UI: Arabic RTL, language button changes to English LTR, and reload preserves English
+PASS unauthenticated customer dashboard routes to login
+Exit code: 0

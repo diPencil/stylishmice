@@ -7,7 +7,7 @@ import Lottie from "lottie-react"
 import lottieYvCH from "@/components/public/home/animation-data/YvCHf5kV2P.json"
 import { Ticket, Sparkles } from "lucide-react"
 import { apiAssetUrl, platformApi } from "@/lib/platform-api"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { AnimatedCtaButton } from "@/components/ui/actions/animated-cta-button"
 
 type HeroSettings = {

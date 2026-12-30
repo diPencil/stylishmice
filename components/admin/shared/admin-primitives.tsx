@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/display/badge"
 import { Button } from "@/components/ui/actions/button"
 import { Card, CardContent } from "@/components/ui/display/card"
 import { Input } from "@/components/ui/forms/input"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { cn } from "@/lib/utils"
 
 type PageHeaderProps = {

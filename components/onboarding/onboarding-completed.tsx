@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import { useOnboarding } from "@/contexts/onboarding-context"
+import { useOnboarding } from "./onboarding-context"
 import { Button } from "@/components/ui/actions/button"
 import { motion } from "framer-motion"
 import { CheckCircle, ArrowRight } from "lucide-react"

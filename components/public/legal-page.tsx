@@ -4,11 +4,11 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { useEffect, useMemo, useState } from "react"
 import { CalendarDays, Mail, MapPin, Phone } from "lucide-react"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { platformApi } from "@/lib/platform-api"
 import { normalizeLegalPagesSettings } from "@/lib/legal-pages-defaults"
 import { PublicPageFrame, PublicPageHero } from "@/components/public/page-building-blocks"
-import type { LegalContentSection, LegalPageSettings } from "@/types/platform"
+import type { LegalContentSection, LegalPageSettings } from "@/contracts/platform-settings"
 
 type LegalPageKey = "terms" | "privacy"
 

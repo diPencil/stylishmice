@@ -1,7 +1,7 @@
 "use client"
 
 import { DirectionProvider as RadixDirectionProvider } from "@radix-ui/react-direction"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 
 export function AppDirectionProvider({ children }: { children: React.ReactNode }) {
   const { isRtl } = useLanguage()

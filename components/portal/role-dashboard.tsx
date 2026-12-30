@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/display/badge"
 import { Input } from "@/components/ui/forms/input"
 import { Label } from "@/components/ui/forms/label"
 import { platformApi } from "@/lib/platform-api"
-import { useLanguage } from "@/contexts/language-context"
+import { useLanguage } from "@/components/providers/language-provider"
 import { cn } from "@/lib/utils"
 
 type Role = "customer" | "organizer" | "employee"
