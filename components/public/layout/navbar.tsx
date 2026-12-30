@@ -8,10 +8,10 @@ import { CalendarDays, History, Home, Info, Languages, LayoutDashboard, LogIn, M
 import { Button } from "@/components/ui/actions/button"
 import { AnimatedCtaButton } from "@/components/ui/actions/animated-cta-button"
 import { useLanguage } from "@/components/providers/language-provider"
-import { useAuthSession } from "@/lib/auth-session"
+import { useAuthSession } from "@/lib/identity/auth-session"
 import { platformApi } from "@/lib/platform-api"
-import { defaultPlatformTheme, normalizePlatformTheme, platformThemeAssetUrl, readSavedPlatformTheme, resolvePlatformTheme } from "@/lib/platform-theme"
-import { publicNavLinks } from "@/lib/public-pages-content"
+import { defaultPlatformTheme, normalizePlatformTheme, platformThemeAssetUrl, readSavedPlatformTheme, resolvePlatformTheme } from "@/lib/platform/platform-theme"
+import { publicNavLinks } from "@/lib/platform/public-pages-content"
 
 type PublicMenuLink = {
   href: string

@@ -1,4 +1,4 @@
-import { publicNavLinks } from "@/lib/public-pages-content"
+import { publicNavLinks } from "@/lib/platform/public-pages-content"
 import {
   normalizeSiteContentSettings,
   DEFAULT_FEATURES_SECTION,
@@ -12,7 +12,7 @@ import {
   DEFAULT_LEGAL_PAGES_SETTINGS,
   DEFAULT_FOOTER_LINKS,
   DEFAULT_FOOTER_LEGAL_LINKS,
-} from "@/lib/site-content-defaults"
+} from "@/lib/platform/site-content-defaults"
 import type {
   EventInformationSectionSettings as TS_EventInformationSectionSettings,
   EventPageSettingsWithInfo as TS_EventPageSettings,

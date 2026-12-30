@@ -16,11 +16,11 @@ import { ConfirmAction } from "@/components/admin/shared/confirm-action"
 import { CatalogSelect } from "@/components/admin/shared/catalog-select"
 import { ImageGalleryDropzone, ImageUrlDropzone } from "@/components/admin/shared/image-url-dropzone"
 import { apiAssetUrl, platformApi } from "@/lib/platform-api"
-import { enabledCurrencyRates, formatCurrencyAmount, readCurrencySettings, type CurrencyRate, type CurrencySettings } from "@/lib/currency-settings"
+import { enabledCurrencyRates, formatCurrencyAmount, readCurrencySettings, type CurrencyRate, type CurrencySettings } from "@/lib/platform/currency-settings"
 import { cn } from "@/lib/utils"
 import { toast } from "sonner"
 import { useLanguage } from "@/components/providers/language-provider"
-import { adminT } from "@/lib/admin-translations"
+import { adminT } from "@/lib/i18n/admin-translations"
 
 type CreateEventForm = {
   titleAr: string

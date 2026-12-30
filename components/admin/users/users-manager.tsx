@@ -67,7 +67,7 @@ import {
   createAccountFormDefaults,
   accountPayload,
 } from "@/components/account/account-form-fields"
-import { adminStatusT, adminT } from "@/lib/admin-translations"
+import { adminStatusT, adminT } from "@/lib/i18n/admin-translations"
 
 type AdminUser = {
   id: number
@@ -514,7 +514,7 @@ export function UsersManager() {
       const data = await platformApi.impersonateUser(user.id)
       if (data && data.token) {
         if (typeof window !== "undefined") {
-          const { dashboardHrefForAuth } = await import("@/lib/auth-session")
+          const { dashboardHrefForAuth } = await import("@/lib/identity/auth-session")
           const target = dashboardHrefForAuth(data.user || user, data.token) + "?impersonate_token=" + data.token
           window.open(target, '_blank')
         }

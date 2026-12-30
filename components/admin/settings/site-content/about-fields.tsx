@@ -6,7 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ImageUrlDropzone } from "@/components/admin/shared/image-url-dropzone"
 import { apiAssetUrl } from "@/lib/platform-api"
 import type { AboutCapabilityCard, AboutPageSettings } from "@/contracts/platform-settings"
-import { adminT } from "@/lib/admin-translations"
+import { adminT } from "@/lib/i18n/admin-translations"
 import type { SiteContentEditor } from "@/components/admin/settings/site-content/use-site-content-editor"
 import type { AboutSectionTab } from "@/components/admin/settings/site-content/settings-model"
 import { aboutSectionTabs } from "@/components/admin/settings/site-content/settings-model"

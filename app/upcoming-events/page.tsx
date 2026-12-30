@@ -5,8 +5,8 @@ import { EventCard, PublicPageFrame, PublicPageHero } from "@/components/public/
 import { useLanguage } from "@/components/providers/language-provider"
 import { useEffect, useState } from "react"
 import { platformApi, apiAssetUrl } from "@/lib/platform-api"
-import { eventTypeLabel } from "@/lib/event-type-label"
-import { normalizeSiteContentSettings } from "@/lib/site-content-defaults"
+import { eventTypeLabel } from "@/lib/i18n/event-type-label"
+import { normalizeSiteContentSettings } from "@/lib/platform/site-content-defaults"
 
 const mapEventToCard = (event: any) => ({
   titleEn: event.title_en,

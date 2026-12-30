@@ -28,7 +28,7 @@ import { VideoHero } from "@/components/public/home/video-hero"
 import { EventShowcaseSection } from "@/components/public/home/event-showcase-section"
 import { EventsInspireSection } from "@/components/public/home/events-inspire-section"
 import { FinalCtaSection } from "@/components/public/home/final-cta-section"
-import { DEFAULT_FEATURES_SECTION } from "@/lib/site-content-defaults"
+import { DEFAULT_FEATURES_SECTION } from "@/lib/platform/site-content-defaults"
 
 export default function Home() {
   const { t, isRtl } = useLanguage()

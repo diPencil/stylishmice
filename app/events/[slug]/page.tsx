@@ -7,10 +7,10 @@ import { ArrowRight, CalendarDays, CheckCircle2, ChevronLeft, FileText, MapPin, 
 import { PublicPageFrame, PublicPageHero } from "@/components/public/page-building-blocks"
 import { Button } from "@/components/ui/actions/button"
 import { useLanguage } from "@/components/providers/language-provider"
-import { useAuthSession } from "@/lib/auth-session"
+import { useAuthSession } from "@/lib/identity/auth-session"
 import { apiAssetUrl, currentAuthToken, platformApi } from "@/lib/platform-api"
-import { pricingCurrencyForCountry, ticketPriceForCurrency } from "@/lib/currency-settings"
-import { eventTypeLabel } from "@/lib/event-type-label"
+import { pricingCurrencyForCountry, ticketPriceForCurrency } from "@/lib/platform/currency-settings"
+import { eventTypeLabel } from "@/lib/i18n/event-type-label"
 import { cn } from "@/lib/utils"
 
 function formatDate(value?: string, locale = "en-US") {

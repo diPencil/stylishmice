@@ -9,7 +9,7 @@ import { PublicPageFrame } from "@/components/public/page-building-blocks"
 import { Button } from "@/components/ui/actions/button"
 import { useLanguage } from "@/components/providers/language-provider"
 import { platformApi } from "@/lib/platform-api"
-import { useAuthSession } from "@/lib/auth-session"
+import { useAuthSession } from "@/lib/identity/auth-session"
 
 function formatDate(value?: string, locale = "en-US") {
   if (!value) return "-"

@@ -11,7 +11,7 @@ import { ConfirmAction } from "@/components/admin/shared/confirm-action"
 import { ImageUrlDropzone } from "@/components/admin/shared/image-url-dropzone"
 import { apiAssetUrl, platformApi } from "@/lib/platform-api"
 import { useLanguage } from "@/components/providers/language-provider"
-import { adminT } from "@/lib/admin-translations"
+import { adminT } from "@/lib/i18n/admin-translations"
 
 const profileStorageKey = "stylish-holidays-admin-profile"
 

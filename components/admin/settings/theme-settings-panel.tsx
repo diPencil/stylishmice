@@ -14,9 +14,9 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/navigation/tabs"
 import { ConfirmAction } from "@/components/admin/shared/confirm-action"
 import { ImageUrlDropzone } from "@/components/admin/shared/image-url-dropzone"
 import { useLanguage } from "@/components/providers/language-provider"
-import { adminT } from "@/lib/admin-translations"
+import { adminT } from "@/lib/i18n/admin-translations"
 import { platformApi } from "@/lib/platform-api"
-import { applyPlatformTheme, cleanPlatformThemeAssets, defaultPlatformTheme, platformFontStack, platformThemeAssetUrl, platformThemeStorageKey } from "@/lib/platform-theme"
+import { applyPlatformTheme, cleanPlatformThemeAssets, defaultPlatformTheme, platformFontStack, platformThemeAssetUrl, platformThemeStorageKey } from "@/lib/platform/platform-theme"
 import type { PlatformThemeSettings } from "@/contracts/platform-settings"
 
 const defaultTheme = defaultPlatformTheme

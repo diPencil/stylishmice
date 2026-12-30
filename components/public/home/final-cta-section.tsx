@@ -8,7 +8,7 @@ import lottie2jWx from "@/components/public/home/animation-data/2jWx4KmHKg.json"
 
 import { AnimatedCtaButton } from "@/components/ui/actions/animated-cta-button"
 import { useLanguage } from "@/components/providers/language-provider"
-import { DEFAULT_HOMEPAGE_FINAL_CTA } from "@/lib/site-content-defaults"
+import { DEFAULT_HOMEPAGE_FINAL_CTA } from "@/lib/platform/site-content-defaults"
 import type { HomepageFinalCtaSettings } from "@/contracts/platform-settings"
 
 export function FinalCtaSection({ settings }: { settings?: Partial<HomepageFinalCtaSettings> | null }) {

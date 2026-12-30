@@ -19,7 +19,7 @@ import { ImageGalleryDropzone, ImageUrlDropzone } from "@/components/admin/share
 import { TableDateTime } from "@/components/admin/shared/table-date-time"
 import { apiAssetUrl, platformApi } from "@/lib/platform-api"
 import { useLanguage } from "@/components/providers/language-provider"
-import { adminStatusT, adminT } from "@/lib/admin-translations"
+import { adminStatusT, adminT } from "@/lib/i18n/admin-translations"
 import { cn } from "@/lib/utils"
 import type { DetailState } from "@/components/admin/details/detail-primitives"
 import { emptyState, value, PageState, BackButton, statusClass, Metric, Detail, money } from "@/components/admin/details/detail-primitives"

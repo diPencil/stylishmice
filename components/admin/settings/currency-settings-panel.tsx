@@ -13,7 +13,7 @@ import { ConfirmAction } from "@/components/admin/shared/confirm-action"
 import { cn } from "@/lib/utils"
 import { platformApi } from "@/lib/platform-api"
 import { useLanguage } from "@/components/providers/language-provider"
-import { adminT } from "@/lib/admin-translations"
+import { adminT } from "@/lib/i18n/admin-translations"
 
 type CurrencyCode = "USD" | "EGP" | "SAR" | "AED" | "EUR" | "GBP" | "KWD" | "QAR"
 

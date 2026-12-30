@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { LegalPage } from "@/components/public/legal-page"
-import { DEFAULT_PRIVACY_PAGE_SETTINGS } from "@/lib/site-content-defaults"
+import { DEFAULT_PRIVACY_PAGE_SETTINGS } from "@/lib/platform/site-content-defaults"
 
 export const metadata: Metadata = {
   title: DEFAULT_PRIVACY_PAGE_SETTINGS.seo.titleEn,

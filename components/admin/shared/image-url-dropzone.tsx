@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/forms/label"
 import { Textarea } from "@/components/ui/forms/textarea"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/overlays/tooltip"
 import { useLanguage } from "@/components/providers/language-provider"
-import { adminT } from "@/lib/admin-translations"
+import { adminT } from "@/lib/i18n/admin-translations"
 import { apiAssetUrl, platformApi } from "@/lib/platform-api"
 import { cn } from "@/lib/utils"
 

@@ -1,7 +1,7 @@
 "use client"
 
 import { useLanguage } from "@/components/providers/language-provider"
-import { adminT } from "@/lib/admin-translations"
+import { adminT } from "@/lib/i18n/admin-translations"
 import { AdminPageHeader } from "@/components/admin/shared/admin-primitives"
 import { ThemeSettingsPanel } from "@/components/admin/settings/theme-settings-panel"
 import { SiteContentSettingsPanel } from "@/components/admin/settings/site-content-settings-panel"

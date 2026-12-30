@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, ImageIcon } from "lucide-react"
-import { DEFAULT_EVENTS_INSPIRE_SECTION } from "@/lib/site-content-defaults"
+import { DEFAULT_EVENTS_INSPIRE_SECTION } from "@/lib/platform/site-content-defaults"
 import { apiAssetUrl } from "@/lib/platform-api"
 import { useLanguage } from "@/components/providers/language-provider"
 import { cn } from "@/lib/utils"

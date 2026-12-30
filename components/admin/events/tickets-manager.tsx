@@ -30,7 +30,7 @@ import {
 import { PaginationControls } from "@/components/admin/shared/table-pagination"
 import { TableDateTime } from "@/components/admin/shared/table-date-time"
 import { useLanguage } from "@/components/providers/language-provider"
-import { adminStatusT, adminT } from "@/lib/admin-translations"
+import { adminStatusT, adminT } from "@/lib/i18n/admin-translations"
 import { platformApi } from "@/lib/platform-api"
 
 type BookingStatus = "confirmed" | "pending" | "cancelled" | "checked_in"

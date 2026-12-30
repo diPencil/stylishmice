@@ -13,9 +13,9 @@ import { Input } from "@/components/ui/forms/input"
 import { Label } from "@/components/ui/forms/label"
 import { AuthBrandHeadline } from "@/components/auth/auth-brand-headline"
 import { useLanguage } from "@/components/providers/language-provider"
-import { clearStoredAuthSession, dashboardHrefForAuth, notifyAuthSessionChanged, readStoredAuthToken } from "@/lib/auth-session"
+import { clearStoredAuthSession, dashboardHrefForAuth, notifyAuthSessionChanged, readStoredAuthToken } from "@/lib/identity/auth-session"
 import { platformApi } from "@/lib/platform-api"
-import { normalizePlatformTheme, platformThemeAssetUrl, readSavedPlatformTheme, resolvePlatformTheme } from "@/lib/platform-theme"
+import { normalizePlatformTheme, platformThemeAssetUrl, readSavedPlatformTheme, resolvePlatformTheme } from "@/lib/platform/platform-theme"
 import type { PlatformThemeSettings } from "@/contracts/platform-settings"
 
 const copy = {

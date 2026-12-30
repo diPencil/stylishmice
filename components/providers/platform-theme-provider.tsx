@@ -8,7 +8,7 @@ import {
   readSavedPlatformTheme,
   resolvePlatformTheme,
   savePlatformTheme,
-} from "@/lib/platform-theme"
+} from "@/lib/platform/platform-theme"
 
 export function PlatformThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {

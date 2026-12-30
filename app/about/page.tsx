@@ -7,7 +7,7 @@ import { PublicPageFrame, PublicPageHero } from "@/components/public/page-buildi
 import { Button } from "@/components/ui/actions/button"
 import { useLanguage } from "@/components/providers/language-provider"
 import { apiAssetUrl, platformApi } from "@/lib/platform-api"
-import { DEFAULT_ABOUT_PAGE_SETTINGS, normalizeAboutPageSettings } from "@/lib/site-content-defaults"
+import { DEFAULT_ABOUT_PAGE_SETTINGS, normalizeAboutPageSettings } from "@/lib/platform/site-content-defaults"
 import { cn } from "@/lib/utils"
 import type { AboutCapabilityIcon, AboutPageSettings } from "@/contracts/platform-settings"
 

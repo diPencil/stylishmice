@@ -1,6 +1,6 @@
 # Stylish MICE design system
 
-This document is the official design governance contract for Stylish MICE. Preserve the current visual identity and interaction patterns. Use the [runtime stylesheet](../app/globals.css), [platform theme settings](../lib/platform-theme.ts), and [shared UI primitives](../components/ui) as the evidence for current tokens and controls.
+This document is the official design governance contract for Stylish MICE. Preserve the current visual identity and interaction patterns. Use the [runtime stylesheet](../app/globals.css), [platform theme settings](../lib/platform/platform-theme.ts), and [shared UI primitives](../components/ui) as the evidence for current tokens and controls.
 
 | Token area | Brownfield source and usage |
 | --- | --- |

@@ -13,7 +13,7 @@ import { useAdminPermissions } from "@/components/admin/layout/admin-shell"
 import { TableDateTime } from "@/components/admin/shared/table-date-time"
 import { platformApi } from "@/lib/platform-api"
 import { useLanguage } from "@/components/providers/language-provider"
-import { adminStatusT, adminT } from "@/lib/admin-translations"
+import { adminStatusT, adminT } from "@/lib/i18n/admin-translations"
 import type { DetailState } from "@/components/admin/details/detail-primitives"
 import { emptyState, PageState, BackButton, eventTitle, Detail, Metric } from "@/components/admin/details/detail-primitives"
 

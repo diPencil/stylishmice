@@ -7,7 +7,7 @@ import { Footer } from "@/components/public/layout/footer"
 import { Button } from "@/components/ui/actions/button"
 import { useLanguage } from "@/components/providers/language-provider"
 import { apiAssetUrl } from "@/lib/platform-api"
-import { eventTypeLabel } from "@/lib/event-type-label"
+import { eventTypeLabel } from "@/lib/i18n/event-type-label"
 import { cn } from "@/lib/utils"
 import type { LucideIcon } from "lucide-react"
 

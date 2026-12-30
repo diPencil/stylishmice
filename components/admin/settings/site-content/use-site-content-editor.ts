@@ -11,7 +11,7 @@ import {
   DEFAULT_LEGAL_PAGES_SETTINGS,
   normalizeFooterLinks,
   normalizeFooterLegalLinks,
-} from "@/lib/site-content-defaults"
+} from "@/lib/platform/site-content-defaults"
 import type {
   AboutCapabilityCard,
   AboutImageItem,

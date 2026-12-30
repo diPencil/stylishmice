@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/display/badge"
 import { useLanguage } from "@/components/providers/language-provider"
 import { AnimatedCtaButton } from "@/components/ui/actions/animated-cta-button"
 import { apiAssetUrl } from "@/lib/platform-api"
-import { eventTypeLabel } from "@/lib/event-type-label"
+import { eventTypeLabel } from "@/lib/i18n/event-type-label"
 import { EventCard } from "@/components/public/page-building-blocks"
 
 export function EventShowcaseSection({ siteContent: remoteSiteContent }: { siteContent?: any } = {}) {

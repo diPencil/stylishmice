@@ -4,7 +4,7 @@ The approved target stack is Next.js App Router, Prisma, MySQL, and mobile-ready
 
 | Domain | Current entry points | Future owner and public boundary |
 | --- | --- | --- |
-| Identity and access | `app/login`, account flows, `lib/auth-session.ts`, `lib/admin-permissions.ts`, admin users | `modules/identity` public server services for sessions, account lifecycle, permissions, and scoped actor identity |
+| Identity and access | `app/login`, account flows, `lib/identity/auth-session.ts`, `lib/identity/admin-permissions.ts`, admin users | `modules/identity` public server services for sessions, account lifecycle, permissions, and scoped actor identity |
 | Events and pricing | `app/events`, event lists, admin events and tickets | `modules/events` for publication, event reads, catalogs, and ticket offers |
 | Registration and payments | Public checkout, `app/register`, admin registrations and orders | `modules/registration` for checkout, manual entry, payment evidence and review, and order transitions |
 | Attendance | Admin attendees and check-in, customer ticket QR | `modules/attendance` for tickets, QR access, check-in, and attendance history |
@@ -22,6 +22,14 @@ The approved target stack is Next.js App Router, Prisma, MySQL, and mobile-ready
 - Document interface changes and verified state transitions with the [constitution](../constitution.md), [ERD](../ERD.md), [design system](../DESIGN_SYSTEM.md), and [workflow](../workflow.md). [Project guide](../project-guide.md) describes the current API transport.
 
 The current frontend imports the stable [platform API facade](../../lib/platform-api.ts). Domain request definitions live behind it, and one [transport](../../lib/platform-api/transport.ts) owns the legacy JSON envelopes, authentication headers, upload handling, and public cache.
+
+## Frontend library placement
+
+| Area | Placement |
+| --- | --- |
+| Identity | [lib/identity](../../lib/identity) owns browser session and client permission helpers. |
+| Localization | [lib/i18n](../../lib/i18n) owns public and admin translations and localized event labels. |
+| Platform settings | [lib/platform](../../lib/platform) owns runtime theme and currency helpers and shared public content defaults. |
 
 ## Frontend component placement
 

@@ -24,7 +24,7 @@ import { Input } from "@/components/ui/forms/input"
 import { Label } from "@/components/ui/forms/label"
 import { Textarea } from "@/components/ui/forms/textarea"
 import { apiAssetUrl, platformApi } from "@/lib/platform-api"
-import { DEFAULT_CONTACT_PAGE_SETTINGS, normalizeContactPageSettings } from "@/lib/site-content-defaults"
+import { DEFAULT_CONTACT_PAGE_SETTINGS, normalizeContactPageSettings } from "@/lib/platform/site-content-defaults"
 import { useLanguage } from "@/components/providers/language-provider"
 import { cn } from "@/lib/utils"
 import type {

@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/forms/input"
 import { Label } from "@/components/ui/forms/label"
 import { useLanguage } from "@/components/providers/language-provider"
-import { dashboardHrefForAuth, notifyAuthSessionChanged } from "@/lib/auth-session"
+import { dashboardHrefForAuth, notifyAuthSessionChanged } from "@/lib/identity/auth-session"
 import { platformApi } from "@/lib/platform-api"
 
 function VerifyEmailForm() {

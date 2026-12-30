@@ -4,8 +4,8 @@ import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Music2, Phone, Youtube } from "lucide-react"
 import { useLanguage } from "@/components/providers/language-provider"
-import { defaultPlatformTheme, platformThemeAssetUrl } from "@/lib/platform-theme"
-import { DEFAULT_FOOTER_LEGAL_LINKS, DEFAULT_FOOTER_LINKS, normalizeFooterLegalLinks, normalizeFooterLinks } from "@/lib/site-content-defaults"
+import { defaultPlatformTheme, platformThemeAssetUrl } from "@/lib/platform/platform-theme"
+import { DEFAULT_FOOTER_LEGAL_LINKS, DEFAULT_FOOTER_LINKS, normalizeFooterLegalLinks, normalizeFooterLinks } from "@/lib/platform/site-content-defaults"
 
 const defaultSocialLinks = [
   { id: "s1", platform: "twitter", url: "https://twitter.com" },

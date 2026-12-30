@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ConfirmAction } from "@/components/admin/shared/confirm-action"
 import { AdminPageHeader, MetricCard } from "@/components/admin/shared/admin-primitives"
 import { useLanguage } from "@/components/providers/language-provider"
-import { adminT } from "@/lib/admin-translations"
+import { adminT } from "@/lib/i18n/admin-translations"
 import { platformApi } from "@/lib/platform-api"
 import jsQR from "jsqr"
 

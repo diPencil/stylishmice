@@ -15,7 +15,7 @@ import { CertificateArtwork, parseTemplateFields, resolveCertificateVisibility }
 import { EventCardArtwork } from "@/components/event-cards/event-card-artwork"
 import { parseCardFields } from "@/lib/event-card-template"
 import { useLanguage } from "@/components/providers/language-provider"
-import { adminT } from "@/lib/admin-translations"
+import { adminT } from "@/lib/i18n/admin-translations"
 import { platformApi } from "@/lib/platform-api"
 import { cn } from "@/lib/utils"
 import { toast } from "sonner"

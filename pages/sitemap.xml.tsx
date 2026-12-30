@@ -1,5 +1,5 @@
 import type { GetServerSideProps } from "next"
-import { normalizeSiteContentSettings } from "@/lib/site-content-defaults"
+import { normalizeSiteContentSettings } from "@/lib/platform/site-content-defaults"
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.stylishmice.com"
 const SITE_BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://stylishmice.com"

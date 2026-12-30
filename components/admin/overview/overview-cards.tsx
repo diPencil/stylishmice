@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/actions/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/display/card"
 import { Progress } from "@/components/ui/feedback/progress"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/forms/select"
-import { adminT } from "@/lib/admin-translations"
+import { adminT } from "@/lib/i18n/admin-translations"
 import { formatNumber, formatDate, number, eventImage, eventTitle, eventVenue, formatCompact } from "@/components/admin/overview/overview-data"
 import type { OverviewEvent, RevenueTrendMode } from "@/components/admin/overview/overview-data"
 

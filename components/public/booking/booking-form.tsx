@@ -32,7 +32,7 @@ import ar from "i18n-iso-countries/langs/ar.json"
 import en from "i18n-iso-countries/langs/en.json"
 import { countryDialCode } from "@/lib/country-dial-codes"
 import { platformApi } from "@/lib/platform-api"
-import { DEFAULT_HOMEPAGE_REQUEST_SETUP } from "@/lib/site-content-defaults"
+import { DEFAULT_HOMEPAGE_REQUEST_SETUP } from "@/lib/platform/site-content-defaults"
 import type { HomepageRequestSetupSettings } from "@/contracts/platform-settings"
 
 countries.registerLocale(ar)
