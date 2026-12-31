@@ -10,3 +10,20 @@ Stylish MICE is a Brownfield project. The project owner defines the work and app
 - Server operations enforce identity, permission, and resource ownership. Read the [ERD](docs/ERD.md) before persistence work. Schema changes require a migration and a same-task ERD update.
 - Review the [skill registry](docs/tooling/skills.md) before applying a vendored skill. Use the [workflow](docs/workflow.md) to verify work and append the delivery record.
 - Start at the [README](README.md) for check commands. Obtain owner approval for a scope expansion, production access, or irreversible action. Follow the current task's commit and push constraints.
+
+## Execution rules
+
+These are mandatory and permanent execution rules, to be applied to every task in addition to the instructions above.
+
+- Understand the task scope and identify the required files before execution.
+- Verify actual versions and interfaces before writing code.
+- Consolidate independent checks into the fewest possible tool calls.
+- Do not repeat file reads or command executions without a new reason.
+- When a command fails, read the original error message and determine the cause before modifying anything.
+- After two failed attempts at the same problem, stop and present the obstacle with evidence.
+- Do not resolve errors by hiding them or disabling tests.
+- Do not reopen a previously solved issue unless new evidence appears.
+- Do not change architecture or approved libraries without explicit owner approval.
+- Do not expand task scope or create unrequested reports.
+- Prioritize correct, simple implementation, then testing and verification.
+- Keep communication and execution results clear and concise in Arabic.

@@ -53,4 +53,6 @@ next-env.d.ts
 *.orig
 *.swp
 *.tmp
+# Local SQL database copies/dumps (ignored), but track Prisma migration SQL files
 *.sql
+!prisma/migrations/**/*.sql

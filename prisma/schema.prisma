@@ -1,0 +1,898 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id                           BigInt                 @id @default(autoincrement())
+  roleId                       BigInt?                @map("role_id")
+  name                         String?                @db.VarChar(255)
+  email                        String                 @unique @db.VarChar(255)
+  phone                        String?                @db.VarChar(255)
+  countryCode                  String?                @map("country_code") @db.VarChar(255)
+  countryName                  String?                @map("country_name") @db.VarChar(255)
+  password                     String?                @db.VarChar(255)
+  passwordHash                 String?                @map("password_hash") @db.VarChar(255)
+  status                       UserStatus             @default(active)
+  preferredLanguage            String                 @default("en") @map("preferred_language") @db.VarChar(255)
+  emailVerifiedAt              DateTime?              @map("email_verified_at")
+  rememberToken                String?                @map("remember_token") @db.VarChar(255)
+  createdAt                    DateTime?              @map("created_at")
+  updatedAt                    DateTime?              @map("updated_at")
+  lastLoginAt                  DateTime?              @map("last_login_at")
+  gender                       String?                @db.VarChar(255)
+  username                     String?                @db.VarChar(255)
+  avatarUrl                    String?                @map("avatar_url") @db.VarChar(500)
+  notes                        String?                @db.Text
+  adminNotifications           AdminNotification[]    @relation("AdminNotificationUser")
+  auditLogs                    AuditLog[]
+  contactInquiries             ContactInquiry[]       @relation("ContactInquiryUser")
+  doctor                       Doctor?
+  eventCardTemplatesCreated    EventCardTemplate[]    @relation("EventCardTemplateCreator")
+  eventCardTemplates           EventCardTemplate[]    @relation("EventCardTemplateUser")
+  eventStaffAssignments        EventStaffAssignment[]
+  organizedEvents              Event[]                @relation("EventOrganizer")
+  kioskSearchLogs              KioskSearchLog[]
+  orders                       Order[]                @relation("OrderUser")
+  registrations                Registration[]         @relation("RegistrationCreator")
+  paymentReviewedRegistrations Registration[]         @relation("PaymentReviewer")
+  reviews                      Review[]
+  role                         Role?                  @relation(fields: [roleId], references: [id])
+
+  @@index([roleId], map: "fk_users_role")
+  @@index([email], map: "users_email_unique")
+  @@map("users")
+}
+
+model Role {
+  id              BigInt           @id @default(autoincrement())
+  code            String           @unique @db.VarChar(255)
+  name            String?          @db.VarChar(255)
+  nameEn          String?          @map("name_en") @db.VarChar(255)
+  nameAr          String?          @map("name_ar") @db.VarChar(255)
+  description     String?          @db.Text
+  isSystem        Boolean          @default(false) @map("is_system")
+  createdAt       DateTime?        @map("created_at")
+  rolePermissions RolePermission[]
+  users           User[]
+
+  @@map("roles")
+}
+
+model RolePermission {
+  id            BigInt    @id @default(autoincrement())
+  roleId        BigInt    @map("role_id")
+  permissionKey String    @map("permission_key") @db.VarChar(255)
+  allowed       Boolean   @default(false)
+  createdAt     DateTime? @map("created_at")
+  updatedAt     DateTime? @map("updated_at")
+  role          Role      @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionKey], map: "role_permissions_role_id_permission_key_unique")
+  @@index([roleId], map: "role_permissions_role_id_index")
+  @@map("role_permissions")
+}
+
+model Venue {
+  id        BigInt    @id @default(autoincrement())
+  nameEn    String?   @map("name_en") @db.VarChar(255)
+  nameAr    String?   @map("name_ar") @db.VarChar(255)
+  cityEn    String?   @map("city_en") @db.VarChar(255)
+  cityAr    String?   @map("city_ar") @db.VarChar(255)
+  addressEn String?   @map("address_en") @db.VarChar(255)
+  addressAr String?   @map("address_ar") @db.VarChar(255)
+  capacity  Int?
+  createdAt DateTime? @map("created_at")
+  updatedAt DateTime? @map("updated_at")
+  events    Event[]
+
+  @@map("venues")
+}
+
+model Event {
+  id                        BigInt                  @id @default(autoincrement())
+  slug                      String                  @unique @db.VarChar(255)
+  titleEn                   String?                 @map("title_en") @db.VarChar(255)
+  titleAr                   String?                 @map("title_ar") @db.VarChar(255)
+  summaryEn                 String?                 @map("summary_en") @db.VarChar(255)
+  summaryAr                 String?                 @map("summary_ar") @db.VarChar(255)
+  descriptionEn             String?                 @map("description_en") @db.Text
+  descriptionAr             String?                 @map("description_ar") @db.Text
+  type                      String?                 @db.VarChar(255)
+  status                    EventStatus             @default(draft)
+  venueId                   BigInt?                 @map("venue_id")
+  organizerId               BigInt?                 @map("organizer_id")
+  startsAt                  DateTime?               @map("starts_at")
+  endsAt                    DateTime?               @map("ends_at")
+  timezone                  String?                 @db.VarChar(255)
+  coverImageUrl             String?                 @map("cover_image_url") @db.VarChar(500)
+  bannerImageUrl            String?                 @map("banner_image_url") @db.VarChar(500)
+  eventDetailsImageUrl      String?                 @map("event_details_image_url") @db.VarChar(500)
+  galleryJson               String?                 @map("gallery_json") @db.Text
+  googleMapsUrl             String?                 @map("google_maps_url") @db.VarChar(500)
+  registrationStartsAt      DateTime?               @map("registration_starts_at")
+  registrationEndsAt        DateTime?               @map("registration_ends_at")
+  publicRegistrationEnabled Boolean                 @default(true) @map("public_registration_enabled")
+  registrationApprovalMode  String                  @default("automatic") @map("registration_approval_mode") @db.VarChar(255)
+  registrationAccess        String                  @default("guest_allowed") @map("registration_access") @db.VarChar(255)
+  maxTicketsPerCheckout     Int                     @default(4) @map("max_tickets_per_checkout")
+  maxAttendees              Int                     @default(100) @map("max_attendees")
+  capacityHoldHoursOverride Int?                    @map("capacity_hold_hours_override")
+  manualPaymentEnabled      Boolean                 @default(false) @map("manual_payment_enabled")
+  isActive                  Boolean                 @default(true) @map("is_active")
+  createdAt                 DateTime?               @map("created_at")
+  updatedAt                 DateTime?               @map("updated_at")
+  deletedAt                 DateTime?               @map("deleted_at")
+  capacity                  Int?
+  locationEn                String?                 @map("location_en") @db.VarChar(255)
+  locationAr                String?                 @map("location_ar") @db.VarChar(255)
+  organizerName             String?                 @map("organizer_name") @db.VarChar(255)
+  cityName                  String?                 @map("city_name") @db.VarChar(255)
+  venueName                 String?                 @map("venue_name") @db.VarChar(255)
+  seoTitle                  String?                 @map("seo_title") @db.VarChar(255)
+  seoDescription            String?                 @map("seo_description") @db.Text
+  seoKeywords               String?                 @map("seo_keywords") @db.Text
+  agendaAr                  String?                 @map("agenda_ar") @db.Text
+  agendaEn                  String?                 @map("agenda_en") @db.Text
+  checkinNotesAr            String?                 @map("checkin_notes_ar") @db.Text
+  checkinNotesEn            String?                 @map("checkin_notes_en") @db.Text
+  ticketTermsAr             String?                 @map("ticket_terms_ar") @db.Text
+  ticketTermsEn             String?                 @map("ticket_terms_en") @db.Text
+  catalogsJson              String?                 @map("catalogs_json") @db.Text
+  targetAllSpecialties      Boolean                 @default(true) @map("target_all_specialties")
+  eventPdfUrl               String?                 @map("event_pdf_url") @db.VarChar(500)
+  adminNotifications        AdminNotification[]     @relation("AdminNotificationEvent")
+  attendeeDailyCheckins     AttendeeDailyCheckin[]
+  attendees                 Attendee[]
+  certificateTemplates      CertificateTemplate[]
+  certificates              Certificate[]
+  eventCardTemplates        EventCardTemplate[]
+  eventCards                EventCard[]
+  eventSpecialties          EventSpecialty[]
+  staffAssignments          EventStaffAssignment[]
+  organizer                 User?                   @relation("EventOrganizer", fields: [organizerId], references: [id])
+  venue                     Venue?                  @relation(fields: [venueId], references: [id])
+  kioskSearchLogs           KioskSearchLog[]
+  orders                    Order[]                 @relation("OrderEvents")
+  publicCheckoutSessions    PublicCheckoutSession[]
+  registrations             Registration[]
+  reviews                   Review[]
+  ticketTypes               TicketType[]
+
+  @@index([venueId], map: "events_venue_id_index")
+  @@index([organizerId], map: "events_organizer_id_index")
+  @@index([slug], map: "events_slug_unique")
+  @@map("events")
+}
+
+model EventSpecialty {
+  id          BigInt    @id @default(autoincrement())
+  eventId     BigInt    @map("event_id")
+  specialtyId BigInt    @map("specialty_id")
+  event       Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  specialty   Specialty @relation(fields: [specialtyId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, specialtyId], map: "event_specialty_event_id_specialty_id_unique")
+  @@index([eventId], map: "event_specialty_event_id_index")
+  @@index([specialtyId], map: "event_specialty_specialty_id_index")
+  @@map("event_specialty")
+}
+
+model Specialty {
+  id               BigInt           @id @default(autoincrement())
+  nameEn           String?          @map("name_en") @db.VarChar(255)
+  nameAr           String?          @map("name_ar") @db.VarChar(255)
+  isActive         Boolean          @default(true) @map("is_active")
+  createdAt        DateTime?        @map("created_at")
+  updatedAt        DateTime?        @map("updated_at")
+  doctors          Doctor[]
+  eventSpecialties EventSpecialty[]
+
+  @@map("specialties")
+}
+
+model EventStaffAssignment {
+  id        BigInt    @id @default(autoincrement())
+  eventId   BigInt    @map("event_id")
+  userId    BigInt    @map("user_id")
+  isActive  Boolean   @default(true) @map("is_active")
+  createdAt DateTime? @map("created_at")
+  updatedAt DateTime? @map("updated_at")
+  event     Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([eventId], map: "event_staff_assignments_event_id_index")
+  @@index([userId], map: "event_staff_assignments_user_id_index")
+  @@map("event_staff_assignments")
+}
+
+model TicketType {
+  id                     BigInt                  @id @default(autoincrement())
+  eventId                BigInt                  @map("event_id")
+  nameEn                 String?                 @map("name_en") @db.VarChar(255)
+  nameAr                 String?                 @map("name_ar") @db.VarChar(255)
+  descriptionEn          String?                 @map("description_en") @db.Text
+  descriptionAr          String?                 @map("description_ar") @db.Text
+  isActive               Boolean                 @default(true) @map("is_active")
+  quota                  Int?
+  price                  Decimal                 @default(0.000000000000000000000000000000)
+  perOrderLimit          Int?                    @map("per_order_limit")
+  createdAt              DateTime?               @map("created_at")
+  updatedAt              DateTime?               @map("updated_at")
+  deletedAt              DateTime?               @map("deleted_at")
+  attendees              Attendee[]
+  publicCheckoutSessions PublicCheckoutSession[]
+  registrations          Registration[]
+  pricePeriods           TicketPricePeriod[]
+  event                  Event                   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId], map: "ticket_types_event_id_index")
+  @@map("ticket_types")
+}
+
+model TicketPricePeriod {
+  id            BigInt         @id @default(autoincrement())
+  ticketTypeId  BigInt         @map("ticket_type_id")
+  labelEn       String?        @map("label_en") @db.VarChar(255)
+  labelAr       String?        @map("label_ar") @db.VarChar(255)
+  price         Decimal        @default(0.000000000000000000000000000000)
+  priceEgp      Decimal        @default(0.000000000000000000000000000000) @map("price_egp")
+  priceUsd      Decimal        @default(0.000000000000000000000000000000) @map("price_usd")
+  currency      String?        @default("USD") @db.VarChar(10)
+  startsAt      DateTime?      @map("starts_at")
+  endsAt        DateTime?      @map("ends_at")
+  isActive      Boolean        @default(true) @map("is_active")
+  createdAt     DateTime?      @map("created_at")
+  updatedAt     DateTime?      @map("updated_at")
+  registrations Registration[]
+  ticketType    TicketType     @relation(fields: [ticketTypeId], references: [id], onDelete: Cascade)
+
+  @@index([ticketTypeId], map: "ticket_price_periods_ticket_type_id_index")
+  @@map("ticket_price_periods")
+}
+
+model Registration {
+  id                        BigInt                    @id @default(autoincrement())
+  registrationNumber        String?                   @map("registration_number") @db.VarChar(255)
+  eventId                   BigInt                    @map("event_id")
+  doctorId                  BigInt?                   @map("doctor_id")
+  ticketTypeId              BigInt?                   @map("ticket_type_id")
+  orderId                   BigInt?                   @map("order_id")
+  selectedPricePeriodId     BigInt?                   @map("selected_price_period_id")
+  registrationStatus        RegistrationStatus        @default(pending_payment) @map("registration_status")
+  paymentStatus             String?                   @map("payment_status") @db.VarChar(255)
+  selectedCurrency          String?                   @map("selected_currency") @db.VarChar(10)
+  selectedPrice             Decimal                   @default(0.000000000000000000000000000000) @map("selected_price")
+  paymentReference          String?                   @map("payment_reference") @db.VarChar(255)
+  paymentProofUrl           String?                   @map("payment_proof_url") @db.VarChar(500)
+  idempotencyKey            String?                   @map("idempotency_key") @db.VarChar(255)
+  ticketQuantity            Int?                      @map("ticket_quantity")
+  customerName              String?                   @map("customer_name") @db.VarChar(255)
+  customerEmail             String?                   @map("customer_email") @db.VarChar(255)
+  capacityReservationStatus CapacityReservationStatus @default(active) @map("capacity_reservation_status")
+  reservationExpiresAt      DateTime?                 @map("reservation_expires_at")
+  capacityReleasedAt        DateTime?                 @map("capacity_released_at")
+  capacityReleaseReason     String?                   @map("capacity_release_reason") @db.VarChar(255)
+  paymentReviewedByUserId   BigInt?                   @map("payment_reviewed_by_user_id")
+  paymentReviewedAt         DateTime?                 @map("payment_reviewed_at")
+  paymentRejectionReason    String?                   @map("payment_rejection_reason") @db.Text
+  source                    String?                   @db.VarChar(50)
+  createdByUserId           BigInt?                   @map("created_by_user_id")
+  createdAt                 DateTime?                 @map("created_at")
+  updatedAt                 DateTime?                 @map("updated_at")
+  attendees                 Attendee[]
+  generatedTickets          GeneratedTicket[]
+  publicCheckoutSessions    PublicCheckoutSession[]
+  createdByUser             User?                     @relation("RegistrationCreator", fields: [createdByUserId], references: [id])
+  doctor                    Doctor?                   @relation(fields: [doctorId], references: [id])
+  event                     Event                     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  order                     Order?                    @relation("OrderRegistrations", fields: [orderId], references: [id])
+  paymentReviewer           User?                     @relation("PaymentReviewer", fields: [paymentReviewedByUserId], references: [id])
+  selectedPricePeriod       TicketPricePeriod?        @relation(fields: [selectedPricePeriodId], references: [id])
+  ticketType                TicketType?               @relation(fields: [ticketTypeId], references: [id])
+
+  @@index([eventId], map: "registrations_event_id_index")
+  @@index([doctorId], map: "registrations_doctor_id_index")
+  @@index([ticketTypeId], map: "registrations_ticket_type_id_index")
+  @@index([orderId], map: "registrations_order_id_index")
+  @@index([selectedPricePeriodId], map: "registrations_selected_price_period_id_index")
+  @@index([createdByUserId], map: "registrations_created_by_user_id_fkey")
+  @@index([paymentReviewedByUserId], map: "registrations_payment_reviewed_by_user_id_fkey")
+  @@map("registrations")
+}
+
+model Order {
+  id               BigInt         @id @default(autoincrement())
+  orderNumber      String?        @map("order_number") @db.VarChar(255)
+  status           OrderStatus    @default(pending)
+  subtotal         Decimal        @default(0.000000000000000000000000000000)
+  total            Decimal        @default(0.000000000000000000000000000000)
+  currency         String?        @db.VarChar(10)
+  paymentMethod    String?        @map("payment_method") @db.VarChar(255)
+  paymentReference String?        @map("payment_reference") @db.VarChar(255)
+  paymentProofUrl  String?        @map("payment_proof_url") @db.VarChar(500)
+  customerEmail    String?        @map("customer_email") @db.VarChar(255)
+  customerName     String?        @map("customer_name") @db.VarChar(255)
+  customerPhone    String?        @map("customer_phone") @db.VarChar(255)
+  amount           Decimal        @default(0.000000000000000000000000000000)
+  grandTotal       Decimal?       @map("grand_total")
+  eventId          BigInt?        @map("event_id")
+  customerId       BigInt?        @map("customer_id")
+  createdAt        DateTime?      @map("created_at")
+  updatedAt        DateTime?      @map("updated_at")
+  attendees        Attendee[]     @relation("OrderAttendees")
+  user             User?          @relation("OrderUser", fields: [customerId], references: [id])
+  event            Event?         @relation("OrderEvents", fields: [eventId], references: [id])
+  registrations    Registration[] @relation("OrderRegistrations")
+
+  @@index([customerId], map: "orders_customer_id_index")
+  @@index([eventId], map: "orders_event_id_index")
+  @@map("orders")
+}
+
+model Attendee {
+  id                  BigInt                 @id @default(autoincrement())
+  eventId             BigInt                 @map("event_id")
+  registrationId      BigInt?                @map("registration_id")
+  ticketTypeId        BigInt?                @map("ticket_type_id")
+  orderId             BigInt?                @map("order_id")
+  attendeeNumber      String?                @map("attendee_number") @db.VarChar(255)
+  fullName            String?                @map("full_name") @db.VarChar(255)
+  email               String?                @db.VarChar(255)
+  mobile              String?                @db.VarChar(255)
+  phone               String?                @db.VarChar(255)
+  qrStatus            String                 @default("active") @map("qr_status") @db.VarChar(255)
+  qrToken             String?                @map("qr_token") @db.VarChar(255)
+  checkedInAt         DateTime?              @map("checked_in_at")
+  firstName           String?                @map("first_name") @db.VarChar(255)
+  lastName            String?                @map("last_name") @db.VarChar(255)
+  name                String?                @db.VarChar(255)
+  jobTitle            String?                @map("job_title") @db.VarChar(255)
+  organization        String?                @db.VarChar(255)
+  certificateIssuedAt DateTime?              @map("certificate_issued_at")
+  createdAt           DateTime?              @map("created_at")
+  updatedAt           DateTime?              @map("updated_at")
+  dailyCheckins       AttendeeDailyCheckin[]
+  event               Event                  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  order               Order?                 @relation("OrderAttendees", fields: [orderId], references: [id])
+  registration        Registration?          @relation(fields: [registrationId], references: [id])
+  ticketType          TicketType?            @relation(fields: [ticketTypeId], references: [id])
+  certificates        Certificate[]
+  eventCards          EventCard[]
+  generatedTickets    GeneratedTicket[]
+  reviews             Review[]               @relation("ReviewAttendee")
+
+  @@index([eventId], map: "attendees_event_id_index")
+  @@index([registrationId], map: "attendees_registration_id_index")
+  @@index([ticketTypeId], map: "attendees_ticket_type_id_index")
+  @@index([orderId], map: "attendees_order_id_index")
+  @@map("attendees")
+}
+
+model AttendeeDailyCheckin {
+  id          BigInt    @id @default(autoincrement())
+  attendeeId  BigInt    @map("attendee_id")
+  eventId     BigInt    @map("event_id")
+  checkinDate DateTime  @map("checkin_date") @db.Date
+  createdAt   DateTime? @map("created_at")
+  updatedAt   DateTime? @map("updated_at")
+  attendee    Attendee  @relation(fields: [attendeeId], references: [id], onDelete: Cascade)
+  event       Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([attendeeId, eventId, checkinDate], map: "attendee_daily_checkins_attendee_id_event_id_checkin_date_unique")
+  @@index([attendeeId], map: "attendee_daily_checkins_attendee_id_index")
+  @@index([eventId], map: "attendee_daily_checkins_event_id_index")
+  @@map("attendee_daily_checkins")
+}
+
+model GeneratedTicket {
+  id             BigInt        @id @default(autoincrement())
+  registrationId BigInt?       @map("registration_id")
+  attendeeId     BigInt?       @map("attendee_id")
+  ticketNumber   String?       @map("ticket_number") @db.VarChar(255)
+  qrToken        String?       @map("qr_token") @db.VarChar(255)
+  pdfUrl         String?       @map("pdf_url") @db.VarChar(500)
+  generatedAt    DateTime?     @map("generated_at")
+  createdAt      DateTime?     @map("created_at")
+  updatedAt      DateTime?     @map("updated_at")
+  attendee       Attendee?     @relation(fields: [attendeeId], references: [id])
+  registration   Registration? @relation(fields: [registrationId], references: [id])
+
+  @@index([registrationId], map: "generated_tickets_registration_id_index")
+  @@index([attendeeId], map: "generated_tickets_attendee_id_index")
+  @@map("generated_tickets")
+}
+
+model Doctor {
+  id                BigInt         @id @default(autoincrement())
+  userId            BigInt?        @unique @map("user_id")
+  fullName          String?        @map("full_name") @db.VarChar(255)
+  email             String?        @unique @db.VarChar(255)
+  mobile            String?        @db.VarChar(255)
+  address           String?        @db.Text
+  countryCode       String?        @map("country_code") @db.VarChar(255)
+  countryName       String?        @map("country_name") @db.VarChar(255)
+  city              String?        @db.VarChar(255)
+  specialty         String         @default("N/A") @db.VarChar(255)
+  specialtyId       BigInt?        @map("specialty_id")
+  nationality       String?        @db.VarChar(255)
+  preferredLanguage String?        @map("preferred_language") @db.VarChar(255)
+  status            String?        @default("active") @db.VarChar(255)
+  licenseNumber     String?        @map("license_number") @db.VarChar(255)
+  createdAt         DateTime?      @map("created_at")
+  updatedAt         DateTime?      @map("updated_at")
+  specialtyRef      Specialty?     @relation(fields: [specialtyId], references: [id])
+  user              User?          @relation(fields: [userId], references: [id])
+  registrations     Registration[]
+
+  @@index([userId], map: "doctors_user_id_index")
+  @@index([email], map: "doctors_email_unique")
+  @@index([specialtyId], map: "doctors_specialty_id_index")
+  @@map("doctors")
+}
+
+model CertificateTemplate {
+  id                 BigInt        @id @default(autoincrement())
+  eventId            BigInt?       @map("event_id")
+  name               String?       @db.VarChar(255)
+  nameEn             String?       @map("name_en") @db.VarChar(255)
+  nameAr             String?       @map("name_ar") @db.VarChar(255)
+  htmlTemplate       String?       @map("html_template") @db.Text
+  backgroundImageUrl String?       @map("background_image_url") @db.VarChar(500)
+  isDefault          Boolean       @default(false) @map("is_default")
+  isActive           Boolean       @default(true) @map("is_active")
+  templateType       TemplateType  @default(certificate) @map("template_type")
+  templateUrl        String?       @map("template_url") @db.VarChar(500)
+  fieldPositionsJson String?       @map("field_positions_json") @db.Text
+  templateKey        String?       @map("template_key") @db.VarChar(255)
+  configJson         String?       @map("config_json") @db.Text
+  createdAt          DateTime?     @map("created_at")
+  updatedAt          DateTime?     @map("updated_at")
+  event              Event?        @relation(fields: [eventId], references: [id])
+  certificates       Certificate[] @relation("CertificateTemplateCertificates")
+
+  @@index([eventId], map: "certificate_templates_event_id_index")
+  @@map("certificate_templates")
+}
+
+model Certificate {
+  id                BigInt               @id @default(autoincrement())
+  attendeeId        BigInt?              @map("attendee_id")
+  eventId           BigInt?              @map("event_id")
+  templateId        BigInt?              @map("template_id")
+  certificateNumber String?              @map("certificate_number") @db.VarChar(255)
+  status            CertificateStatus    @default(pending)
+  fileUrl           String?              @map("file_url") @db.VarChar(500)
+  pdfUrl            String?              @map("pdf_url") @db.VarChar(500)
+  issuedAt          DateTime?            @map("issued_at")
+  createdAt         DateTime?            @map("created_at")
+  updatedAt         DateTime?            @map("updated_at")
+  attendee          Attendee?            @relation(fields: [attendeeId], references: [id])
+  event             Event?               @relation(fields: [eventId], references: [id])
+  template          CertificateTemplate? @relation("CertificateTemplateCertificates", fields: [templateId], references: [id])
+
+  @@index([attendeeId], map: "certificates_attendee_id_index")
+  @@index([eventId], map: "certificates_event_id_index")
+  @@index([templateId], map: "certificates_template_id_fkey")
+  @@map("certificates")
+}
+
+model EventCardTemplate {
+  id                 BigInt       @id @default(autoincrement())
+  eventId            BigInt?      @map("event_id")
+  name               String?      @db.VarChar(255)
+  nameEn             String?      @map("name_en") @db.VarChar(255)
+  nameAr             String?      @map("name_ar") @db.VarChar(255)
+  htmlTemplate       String?      @map("html_template") @db.Text
+  backgroundImageUrl String?      @map("background_image_url") @db.VarChar(500)
+  isDefault          Boolean      @default(false) @map("is_default")
+  isActive           Boolean      @default(true) @map("is_active")
+  templateType       TemplateType @default(event_card)
+  templateUrl        String?      @map("template_url") @db.VarChar(500)
+  fieldPositionsJson String?      @map("field_positions_json") @db.Text
+  templateKey        String?      @map("template_key") @db.VarChar(255)
+  configJson         String?      @map("config_json") @db.Text
+  createdByUserId    BigInt?      @map("created_by_user_id")
+  userId             BigInt?      @map("user_id")
+  createdAt          DateTime?    @map("created_at")
+  updatedAt          DateTime?    @map("updated_at")
+  createdByUser      User?        @relation("EventCardTemplateCreator", fields: [createdByUserId], references: [id])
+  event              Event?       @relation(fields: [eventId], references: [id])
+  user               User?        @relation("EventCardTemplateUser", fields: [userId], references: [id])
+  eventCards         EventCard[]
+
+  @@index([eventId], map: "event_card_templates_event_id_index")
+  @@index([createdByUserId], map: "event_card_templates_created_by_user_id_fkey")
+  @@index([userId], map: "event_card_templates_user_id_fkey")
+  @@map("event_card_templates")
+}
+
+model EventCard {
+  id           BigInt             @id @default(autoincrement())
+  eventId      BigInt?            @map("event_id")
+  attendeeId   BigInt?            @map("attendee_id")
+  templateId   BigInt?            @map("template_id")
+  templateKey  String?            @map("template_key") @db.VarChar(255)
+  cardNumber   String?            @map("card_number") @db.VarChar(255)
+  imageUrl     String?            @map("image_url") @db.VarChar(500)
+  fileUrl      String?            @map("file_url") @db.VarChar(500)
+  templateJson String?            @map("template_json") @db.Text
+  configJson   String?            @map("config_json") @db.Text
+  createdAt    DateTime?          @map("created_at")
+  updatedAt    DateTime?          @map("updated_at")
+  attendee     Attendee?          @relation(fields: [attendeeId], references: [id])
+  event        Event?             @relation(fields: [eventId], references: [id])
+  template     EventCardTemplate? @relation(fields: [templateId], references: [id])
+
+  @@index([eventId], map: "event_cards_event_id_index")
+  @@index([attendeeId], map: "event_cards_attendee_id_index")
+  @@index([templateId], map: "event_cards_template_id_fkey")
+  @@map("event_cards")
+}
+
+model PublicCheckoutSession {
+  id                         BigInt                @id @default(autoincrement())
+  sessionKey                 String                @unique @map("session_key") @db.VarChar(255)
+  eventId                    BigInt?               @map("event_id")
+  registrationId             BigInt?               @map("registration_id")
+  ticketTypeId               BigInt?               @map("ticket_type_id")
+  customerEmail              String?               @map("customer_email") @db.VarChar(255)
+  payloadHash                String?               @map("payload_hash") @db.VarChar(64)
+  confirmationTokenHash      String?               @map("confirmation_token_hash") @db.VarChar(64)
+  confirmationTokenExpiresAt DateTime?             @map("confirmation_token_expires_at")
+  expiresAt                  DateTime?             @map("expires_at")
+  confirmedAt                DateTime?             @map("confirmed_at")
+  responseJson               String?               @map("response_json") @db.Text
+  status                     CheckoutSessionStatus @default(pending)
+  createdAt                  DateTime?             @map("created_at")
+  updatedAt                  DateTime?             @map("updated_at")
+  event                      Event?                @relation(fields: [eventId], references: [id])
+  registration               Registration?         @relation(fields: [registrationId], references: [id])
+  ticketType                 TicketType?           @relation(fields: [ticketTypeId], references: [id])
+
+  @@index([eventId], map: "public_checkout_sessions_event_id_index")
+  @@index([registrationId], map: "public_checkout_sessions_registration_id_index")
+  @@index([ticketTypeId], map: "public_checkout_sessions_ticket_type_id_index")
+  @@map("public_checkout_sessions")
+}
+
+model Review {
+  id         BigInt       @id @default(autoincrement())
+  eventId    BigInt       @map("event_id")
+  attendeeId BigInt?      @map("attendee_id")
+  customerId BigInt?      @map("customer_id")
+  rating     Int?
+  title      String?      @db.VarChar(255)
+  comment    String?      @db.Text
+  status     ReviewStatus @default(pending)
+  createdAt  DateTime?    @map("created_at")
+  updatedAt  DateTime?    @map("updated_at")
+  attendee   Attendee?    @relation("ReviewAttendee", fields: [attendeeId], references: [id])
+  customer   User?        @relation(fields: [customerId], references: [id])
+  event      Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId], map: "reviews_event_id_index")
+  @@index([attendeeId], map: "reviews_attendee_id_index")
+  @@index([customerId], map: "reviews_customer_id_index")
+  @@map("reviews")
+}
+
+model ContactInquiry {
+  id                     BigInt               @id @default(autoincrement())
+  referenceCode          String?              @map("reference_code") @db.VarChar(255)
+  fullName               String?              @map("full_name") @db.VarChar(255)
+  email                  String?              @db.VarChar(255)
+  phone                  String?              @db.VarChar(255)
+  phoneCountryCode       String?              @map("phone_country_code") @db.VarChar(10)
+  phoneNumber            String?              @map("phone_number") @db.VarChar(255)
+  inquiryType            String?              @map("inquiry_type") @db.VarChar(255)
+  subject                String?              @db.VarChar(255)
+  message                String?              @db.Text
+  status                 ContactInquiryStatus @default(new)
+  sourcePage             String?              @map("source_page") @db.VarChar(255)
+  consentAcceptedAt      DateTime?            @map("consent_accepted_at")
+  adminNotes             String?              @map("admin_notes") @db.Text
+  company                String?              @db.VarChar(255)
+  preferredContactMethod String?              @map("preferred_contact_method") @db.VarChar(50)
+  eventDate              DateTime?            @map("event_date")
+  eventCity              String?              @map("event_city") @db.VarChar(255)
+  consentVersion         String?              @map("consent_version") @db.VarChar(255)
+  expectedAttendees      Int?                 @map("expected_attendees")
+  resolvedAt             DateTime?            @map("resolved_at")
+  createdAt              DateTime?            @map("created_at")
+  updatedAt              DateTime?            @map("updated_at")
+  userId                 BigInt?
+  user                   User?                @relation("ContactInquiryUser", fields: [userId], references: [id])
+
+  @@index([userId], map: "contact_inquiries_user_id_index")
+  @@map("contact_inquiries")
+}
+
+model ContactInquiryReferenceCounter {
+  id          BigInt  @id @default(autoincrement())
+  counterDate String  @unique @map("counter_date") @db.VarChar(255)
+  lastNumber  Boolean @default(false) @map("last_number")
+
+  @@map("contact_inquiries_reference_counter")
+}
+
+model KioskSearchLog {
+  id          BigInt    @id @default(autoincrement())
+  eventId     BigInt?   @map("event_id")
+  userId      BigInt?   @map("user_id")
+  query       String?   @db.VarChar(255)
+  resultCount Int?      @map("result_count")
+  createdAt   DateTime? @map("created_at")
+  updatedAt   DateTime? @map("updated_at")
+  event       Event?    @relation(fields: [eventId], references: [id])
+  user        User?     @relation(fields: [userId], references: [id])
+
+  @@index([eventId], map: "kiosk_search_logs_event_id_index")
+  @@index([userId], map: "kiosk_search_logs_user_id_fkey")
+  @@map("kiosk_search_logs")
+}
+
+model BankAccount {
+  id            BigInt    @id @default(autoincrement())
+  bankName      String?   @map("bank_name") @db.VarChar(255)
+  accountName   String?   @map("account_name") @db.VarChar(255)
+  accountNumber String?   @map("account_number") @db.VarChar(255)
+  iban          String?   @db.VarChar(255)
+  currency      String?   @db.VarChar(10)
+  isActive      Boolean   @default(true) @map("is_active")
+  swiftCode     String?   @map("swift_code") @db.VarChar(255)
+  createdAt     DateTime? @map("created_at")
+  updatedAt     DateTime? @map("updated_at")
+
+  @@map("bank_accounts")
+}
+
+model PaymentMethod {
+  id         BigInt    @id @default(autoincrement())
+  nameEn     String?   @map("name_en") @db.VarChar(255)
+  nameAr     String?   @map("name_ar") @db.VarChar(255)
+  type       String?   @db.VarChar(50)
+  currency   String?   @db.VarChar(10)
+  isActive   Boolean   @default(true) @map("is_active")
+  configJson String?   @map("config_json") @db.Text
+  sortOrder  Int?      @map("sort_order")
+  createdAt  DateTime? @map("created_at")
+  updatedAt  DateTime? @map("updated_at")
+
+  @@map("payment_methods")
+}
+
+model ProjectSetting {
+  id           BigInt    @id @default(autoincrement())
+  settingKey   String    @unique @map("setting_key") @db.VarChar(255)
+  settingValue String?   @map("setting_value") @db.Text
+  value        String?   @db.Text
+  createdAt    DateTime? @map("created_at")
+  updatedAt    DateTime? @map("updated_at")
+
+  @@map("project_settings")
+}
+
+model AuditLog {
+  id           BigInt    @id @default(autoincrement())
+  userId       BigInt?   @map("user_id")
+  action       String?   @db.VarChar(255)
+  entityType   String?   @map("entity_type") @db.VarChar(255)
+  entityId     BigInt?   @map("entity_id")
+  metadata     String?   @db.Text
+  metadataJson String?   @map("metadata_json") @db.Text
+  ipAddress    String?   @map("ip_address") @db.VarChar(255)
+  userAgent    String?   @map("user_agent") @db.Text
+  createdAt    DateTime? @map("created_at")
+  updatedAt    DateTime? @map("updated_at")
+  user         User?     @relation(fields: [userId], references: [id])
+
+  @@index([userId], map: "audit_logs_user_id_index")
+  @@index([entityId], map: "audit_logs_entity_id_index")
+  @@map("audit_logs")
+}
+
+model AdminNotification {
+  id         BigInt    @id @default(autoincrement())
+  type       String?   @db.VarChar(255)
+  title      String?   @db.VarChar(255)
+  titleEn    String?   @map("title_en") @db.VarChar(255)
+  titleAr    String?   @map("title_ar") @db.VarChar(255)
+  message    String?   @db.Text
+  messageEn  String?   @map("message_en") @db.Text
+  messageAr  String?   @map("message_ar") @db.Text
+  entityType String?   @map("entity_type") @db.VarChar(255)
+  entityId   BigInt?   @map("entity_id")
+  userId     BigInt?   @map("user_id")
+  eventId    BigInt?   @map("event_id")
+  isRead     Boolean   @default(false) @map("is_read")
+  createdAt  DateTime? @map("created_at")
+  updatedAt  DateTime? @map("updated_at")
+  event      Event?    @relation("AdminNotificationEvent", fields: [eventId], references: [id])
+  user       User?     @relation("AdminNotificationUser", fields: [userId], references: [id])
+
+  @@index([userId], map: "admin_notifications_user_id_index")
+  @@index([entityId], map: "admin_notifications_entity_id_index")
+  @@index([eventId], map: "admin_notifications_event_id_fkey")
+  @@map("admin_notifications")
+}
+
+model EmailVerificationCode {
+  id        BigInt    @id @default(autoincrement())
+  email     String    @unique(map: "email_verification_codes_email_unique") @db.VarChar(255)
+  code      String    @db.VarChar(255)
+  expiresAt DateTime  @map("expires_at") @db.Date
+  usedAt    DateTime? @map("used_at") @db.Date
+  createdAt DateTime? @map("created_at") @db.Date
+  updatedAt DateTime? @map("updated_at") @db.Date
+
+  @@map("email_verification_codes")
+}
+
+model EventCatalog {
+  id            BigInt    @id @default(autoincrement())
+  nameEn        String?   @map("name_en") @db.VarChar(255)
+  nameAr        String?   @map("name_ar") @db.VarChar(255)
+  descriptionEn String?   @map("description_en") @db.Text
+  descriptionAr String?   @map("description_ar") @db.Text
+  imageUrl      String?   @map("image_url") @db.VarChar(500)
+  isActive      Boolean   @default(true) @map("is_active")
+  sortOrder     Int?      @map("sort_order")
+  createdAt     DateTime? @map("created_at")
+  updatedAt     DateTime? @map("updated_at")
+
+  @@map("event_catalogs")
+}
+
+model Job {
+  id          BigInt  @id @default(autoincrement())
+  queue       String? @db.VarChar(255)
+  payload     String? @db.Text
+  attempts    Int?
+  reservedAt  Int?    @map("reserved_at")
+  availableAt Int?    @map("available_at")
+  createdAt   Int?    @map("created_at")
+
+  @@index([queue], map: "jobs_queue_index")
+  @@map("jobs")
+}
+
+model JobBatch {
+  id           BigInt  @id @default(autoincrement())
+  name         String  @db.VarChar(255)
+  totalJobs    Int     @map("total_jobs")
+  pendingJobs  Int     @map("pending_jobs")
+  failedJobs   Int     @map("failed_jobs")
+  failedJobIds String  @map("failed_job_ids") @db.Text
+  options      String? @db.Text
+  cancelledAt  Int?    @map("cancelled_at")
+  createdAt    Int     @map("created_at")
+  finishedAt   Int?    @map("finished_at")
+
+  @@map("job_batches")
+}
+
+model Cache {
+  id         BigInt  @id @default(autoincrement())
+  key        String  @unique @db.VarChar(255)
+  value      String? @db.Text
+  expiration Int?
+
+  @@map("cache")
+}
+
+model CacheLock {
+  id         BigInt @id @default(autoincrement())
+  key        String @unique @db.VarChar(255)
+  owner      String @db.VarChar(255)
+  expiration Int?
+
+  @@index([expiration], map: "cache_locks_expiration_index")
+  @@map("cache_locks")
+}
+
+model Session {
+  id           BigInt  @id @default(autoincrement())
+  userId       BigInt? @map("user_id")
+  ipAddress    String? @map("ip_address") @db.VarChar(255)
+  userAgent    String? @map("user_agent") @db.Text
+  payload      String? @db.Text
+  lastActivity Int     @map("last_activity")
+
+  @@index([userId], map: "sessions_user_id_index")
+  @@map("sessions")
+}
+
+model PasswordResetToken {
+  id        BigInt    @id @default(autoincrement())
+  email     String    @unique @db.VarChar(255)
+  token     String    @db.VarChar(255)
+  createdAt DateTime? @map("created_at")
+
+  @@map("password_reset_tokens")
+}
+
+model UserNotification {
+  id        BigInt    @id @default(autoincrement())
+  userId    BigInt    @map("user_id")
+  type      String    @db.VarChar(255)
+  title     String?   @db.VarChar(255)
+  message   String?   @db.Text
+  data      String?   @db.Text
+  readAt    DateTime? @map("read_at")
+  createdAt DateTime? @map("created_at")
+  updatedAt DateTime? @map("updated_at")
+
+  @@index([userId], map: "user_notifications_user_id_index")
+  @@map("user_notifications")
+}
+
+enum UserStatus {
+  active
+  inactive
+  suspended
+}
+
+enum EventStatus {
+  draft
+  published
+  cancelled
+  deleted
+}
+
+enum RegistrationStatus {
+  pending_payment
+  pending_verification
+  approved
+  rejected
+  expired
+  cancelled
+  refunded
+}
+
+enum OrderStatus {
+  pending
+  paid
+  cancelled
+  refunded
+}
+
+enum CapacityReservationStatus {
+  active
+  held
+  expired
+  released
+}
+
+enum CheckoutSessionStatus {
+  pending
+  confirmed
+  expired
+}
+
+enum CertificateStatus {
+  pending
+  issued
+  failed
+}
+
+enum ReviewStatus {
+  pending
+  approved
+  rejected
+}
+
+enum ContactInquiryStatus {
+  new
+  in_progress
+  resolved
+  closed
+}
+
+enum TemplateType {
+  certificate
+  event_card
+}
