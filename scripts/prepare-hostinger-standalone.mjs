@@ -49,6 +49,11 @@ async function verifySafeTree(directory) {
 
 await access(serverFile)
 await access(launcherFile)
+
+// Remove .env if it was copied to standalone (it's in .gitignore and shouldn't be in deployment)
+const standaloneEnv = path.join(standaloneDir, ".env")
+await rm(standaloneEnv, { force: true })
+
 await verifySafeTree(standaloneDir)
 await verifySafeTree(staticDir)
 const hasPublicDir = await access(publicDir).then(() => true, (error) => {

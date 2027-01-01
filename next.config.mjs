@@ -11,7 +11,7 @@ const nextConfig = (phase) => ({
     : {}),
   output: "standalone",
   outputFileTracingExcludes: {
-    "/*": ["old-backend/**/*", "design-system/**/*"],
+    "/*": ["old-backend/**/*", "design-system/**/*", ".env*"],
   },
   skipTrailingSlashRedirect: true,
   images: {
@@ -40,6 +40,9 @@ const nextConfig = (phase) => ({
       },
     ]
   },
+  pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
+  // Exclude tests from build
+  excludeDefaultMomentLocales: true,
 })
 
 export default nextConfig

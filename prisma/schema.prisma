@@ -40,6 +40,7 @@ model User {
   registrations                Registration[]         @relation("RegistrationCreator")
   paymentReviewedRegistrations Registration[]         @relation("PaymentReviewer")
   reviews                      Review[]
+  sessions                     Session[]
   role                         Role?                  @relation(fields: [roleId], references: [id])
 
   @@index([roleId], map: "fk_users_role")
@@ -795,12 +796,16 @@ model CacheLock {
 }
 
 model Session {
-  id           BigInt  @id @default(autoincrement())
-  userId       BigInt? @map("user_id")
-  ipAddress    String? @map("ip_address") @db.VarChar(255)
-  userAgent    String? @map("user_agent") @db.Text
-  payload      String? @db.Text
-  lastActivity Int     @map("last_activity")
+  id           BigInt    @id @default(autoincrement())
+  userId       BigInt    @map("user_id")
+  tokenHash    String    @unique @map("token_hash") @db.VarChar(64)
+  ipAddress    String?   @map("ip_address") @db.VarChar(255)
+  userAgent    String?   @map("user_agent") @db.Text
+  expiresAt    DateTime  @map("expires_at")
+  revokedAt    DateTime? @map("revoked_at")
+  lastActivity Int       @default(0) @map("last_activity")
+
+  user User @relation(fields: [userId], references: [id])
 
   @@index([userId], map: "sessions_user_id_index")
   @@map("sessions")
